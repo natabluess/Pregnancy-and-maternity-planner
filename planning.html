@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru" data-page="planning">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="tg-app.js"></script>
+
+<title>Планирование беременности: пошаговый план</title>
+<meta name="claude:search" content="Интерактивный планировщик подготовки к беременности для пары в России: календарь этапов от выбранной даты начала попыток, анкета готовности с личным планом действий, обследования и прививки для женщины и мужчины, бесплатная репродуктивная диспансеризация по ОМС, калькулятор фертильного окна, чек-листы. Зелёные и персиковые тона, удобно на телефоне.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный, поддерживающий, конкретный — что сделать и когда
+   IDEA: семейный планер — лента месяцев до начала попыток с отметками дел
+   PICTURE: обратный отсчёт с лентой этапов и дедлайнов от выбранного месяца
+   COLOUR and TYPE: белый фон, глубокий зелёный #2f6b55 ведущий, персик #e98b63 акцент; Lora + Manrope
+   LAYOUT: одна колонка разделов, на телефоне — нижнее меню */
+:root{color-scheme:light dark;--onacc:light-dark(#fff,#141114);
+--bg:light-dark(#fbfcfa,#111513);--card:light-dark(#ffffff,#1a201d);--ink:light-dark(#1f2a25,#e9f0ec);--muted:light-dark(#64706a,#a7b4ad);
+--line:light-dark(#e4ebe6,#2c3631);--g:light-dark(#2f6b55,#7fcaa9);--g-s:light-dark(#e6f2ec,#173027);
+--p:light-dark(#d9714a,#f4a582);--p-s:light-dark(#fdeee6,#3a2219);--a:light-dark(#a8741a,#f0c26e);--a-s:light-dark(#fbf2df,#30260f);
+--r:light-dark(#b4332a,#ff8a80);--r-s:light-dark(#fce6e3,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lora,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,38px)}h3{font-size:18px;margin:0 0 8px;line-height:1.3}
+a{color:var(--g)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(30px,5vw,56px) 0 8px}
+.sub{color:var(--muted);margin:8px 0 22px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.note{border-radius:12px;padding:13px 15px;margin:12px 0;font-size:15px}
+.note.warn{background:var(--a-s)}.note.danger{background:var(--r-s)}.note.ok{background:var(--g-s)}.note.info{background:var(--p-s)}
+.muted{color:var(--muted)}.small{font-size:14px}.hint{font-size:13.5px;color:var(--muted);margin-top:5px}
+label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.btn{font:inherit;font-weight:700;min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--g);background:var(--g);color:var(--onacc);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--g)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.acc>summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:700;display:flex;gap:12px;align-items:flex-start;min-height:48px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1;color:var(--muted)}
+details.acc[open]>summary::after{content:"–"}
+details.acc>.body{padding:0 18px 16px;font-size:15.5px}
+ul,ol{padding-left:20px}li{margin:4px 0}
+.home{display:inline-block;margin-bottom:14px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--muted)}.in-tg .home{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--g-s),var(--bg) 72%);padding:clamp(28px,5vw,52px) 0 26px}
+.hero h1{font-size:clamp(30px,5vw,48px)}
+.hero p{max-width:68ch;margin:12px 0 16px;color:var(--muted);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:600}
+nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:999px}
+nav.top a.on{background:var(--g-s);color:var(--g)}
+nav.bot{display:none}
+@media (max-width:760px){
+ nav.top{display:none}body{padding-bottom:76px}
+ nav.bot{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ nav.bot a{text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;text-align:center;padding:6px 2px;border-radius:10px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ nav.bot a i{width:22px;height:4px;border-radius:2px;background:var(--line)}
+ nav.bot a.on{color:var(--g)}nav.bot a.on i{background:var(--g)}
+}
+</style>
+<header class="hero"><div class="wrap">
+  <a class="home" href="index.html">← Все гиды</a>
+  <h1>Планируем беременность: что сделать и когда</h1>
+  <p>Пошаговый план подготовки для пары: календарь от выбранной даты, анкета готовности с личными рекомендациями, обследования и прививки для обоих, семейные и бытовые вопросы, расчёт фертильного окна и чек-листы.</p>
+  <div class="chips"><span>Для обоих партнёров</span><span>По рекомендациям Минздрава РФ</span><span>Актуально на декабрь 2026</span></div>
+</div></header>
+
+<nav class="top" aria-label="Разделы"><div class="wrap">
+  <a href="#plan">Мой календарь</a><a href="#quiz">Анкета</a><a href="#stages">Этапы</a><a href="#family">Семья и быт</a><a href="#cycle">Фертильное окно</a><a href="#help">Если не получается</a><a href="#myths">Ошибки</a><a href="#checklist">Чек-листы</a>
+</div></nav>
+<nav class="bot" aria-label="Разделы">
+  <a href="#plan"><i></i>План</a><a href="#quiz"><i></i>Анкета</a><a href="#stages"><i></i>Этапы</a><a href="#cycle"><i></i>Цикл</a><a href="#checklist"><i></i>Чек-лист</a>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= 1. PLAN CALENDAR ================= -->
+<style>
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:start}
+@media (max-width:800px){.pc{grid-template-columns:1fr}}
+.count{font-size:clamp(38px,8vw,56px);font-weight:800;color:var(--g);line-height:1}
+.lane{list-style:none;margin:0;padding:0;position:relative}
+.lane li{display:grid;grid-template-columns:94px 18px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;margin:0}
+.lane .d{font-weight:800;font-size:14px;text-align:right;white-space:nowrap;color:var(--muted)}
+.lane .dot{width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--line);position:relative}
+.lane li:not(:last-child) .dot::after{content:"";position:absolute;left:6px;top:16px;width:2px;height:calc(100% + 26px);background:var(--line)}
+.lane li.k .dot{background:var(--g)}.lane li.dl .dot{background:var(--p)}
+.lane li.past{opacity:.45}.lane li.nxt .d{color:var(--p)}
+.lane .t{font-weight:700;font-size:15px;line-height:1.35}.lane .s{font-size:13.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:1px}
+.tag.her{background:var(--p-s);color:var(--p)}.tag.him{background:var(--g-s);color:var(--g)}.tag.both{background:var(--a-s);color:var(--a)}
+</style>
+<section id="plan" class="band">
+  <h2>Мой календарь подготовки</h2>
+  <p class="sub">Выберите, когда хотите начать попытки. Календарь покажет, что и к какому сроку сделать. Идеально начинать подготовку за 6–12 месяцев, минимум — за 3.</p>
+  <div class="pc">
+    <div class="card">
+      <label for="tMonth" style="margin-top:0">Когда хотим начать попытки</label>
+      <input type="month" id="tMonth">
+      <div class="two">
+        <div><label for="ageF">Возраст женщины</label><input type="number" id="ageF" min="16" max="55" value="30" inputmode="numeric"></div>
+        <div><label for="ageM">Возраст мужчины</label><input type="number" id="ageM" min="16" max="75" value="32" inputmode="numeric"></div>
+      </div>
+      <div style="margin-top:18px" class="small muted">До начала попыток</div>
+      <div class="count" id="cnt">—</div>
+      <div class="small" id="cntNote"></div>
+      <div id="tooSoon"></div>
+    </div>
+    <div class="card">
+      <h3>Что и когда <span class="tag her">она</span><span class="tag him">он</span><span class="tag both">вместе</span></h3>
+      <ul class="lane" id="lane"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. QUIZ ================= -->
+<style>
+.qz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media (max-width:900px){.qz{grid-template-columns:1fr}}
+.qsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.qsteps button{font:inherit;font-size:13px;font-weight:700;min-height:44px;border:none;border-radius:10px;background:var(--bg);color:var(--muted);cursor:pointer;padding:6px 4px;line-height:1.2}
+.qsteps button.on{background:var(--g);color:var(--onacc)}.qsteps button.done{background:var(--g-s);color:var(--g)}
+.qs{display:none}.qs.on{display:block}
+.qnav{display:flex;gap:8px;justify-content:space-between;margin-top:18px}
+.cbs{display:grid;gap:6px;margin-top:4px}
+.cb{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-weight:500;font-size:15px;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.cb input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--g)}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.act:last-child{border-bottom:none}
+.lv{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap;height:fit-content}
+.lv.u{background:var(--r-s);color:var(--r)}.lv.i{background:var(--a-s);color:var(--a)}.lv.o{background:var(--g-s);color:var(--g)}
+.act .t{font-weight:700;line-height:1.35}.act .s{font-size:14px;color:var(--muted)}
+.score{display:flex;gap:14px;align-items:center}
+.meter{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.meter span{display:block;height:100%;background:var(--g);transition:width .3s}
+</style>
+<section id="quiz" class="band">
+  <h2>Анкета готовности</h2>
+  <p class="sub">Четыре коротких шага. Ответы превращаются в личный список дел с приоритетами и сроками относительно вашего календаря. Ничего не отправляется — ответы хранятся только в этом браузере.</p>
+  <div class="qz">
+    <div class="card" id="qform">
+      <div class="qsteps" id="qBtns"><button type="button" data-s="0" class="on">1. Она</button><button type="button" data-s="1">2. Здоровье</button><button type="button" data-s="2">3. Он</button><button type="button" data-s="3">4. Прививки</button></div>
+
+      <div class="qs on" data-s="0">
+        <h3 style="margin-top:10px">Женщина: общее</h3>
+        <div class="two">
+          <div><label for="hF">Рост, см</label><input type="number" id="hF" min="130" max="210" value="165" inputmode="numeric"></div>
+          <div><label for="wF">Вес, кг</label><input type="number" id="wF" min="35" max="200" value="60" inputmode="numeric"></div>
+        </div>
+        <label for="cyc">Менструальный цикл</label>
+        <select id="cyc"><option value="reg">Регулярный, 21–35 дней</option><option value="irr">Нерегулярный или длиннее 35 / короче 21 дня</option><option value="none">Нет месячных больше 3 месяцев</option><option value="horm">Принимаю гормональные контрацептивы — не знаю</option></select>
+        <label for="smF">Курение (включая вейпы, IQOS)</label>
+        <select id="smF"><option value="no">Не курю</option><option value="yes">Курю</option></select>
+        <label for="alF">Алкоголь</label>
+        <select id="alF"><option value="no">Не пью или очень редко</option><option value="yes">Регулярно, хотя бы раз в неделю</option></select>
+        <label for="gyn">Когда последний раз были у гинеколога?</label>
+        <select id="gyn"><option value="lt1">Меньше года назад</option><option value="gt1">Больше года назад</option><option value="never">Не помню / никогда</option></select>
+        <label for="job">Работа с вредными факторами (химия, излучение, ночные смены, тяжёлый труд)?</label>
+        <select id="job"><option value="no">Нет</option><option value="yes">Да</option></select>
+      </div>
+
+      <div class="qs" data-s="1">
+        <h3 style="margin-top:10px">Женщина: здоровье и история</h3>
+        <label>Хронические заболевания (отметьте все)</label>
+        <div class="cbs" id="chronic"></div>
+        <label>Постоянно принимаю (отметьте все)</label>
+        <div class="cbs" id="meds"></div>
+        <label for="prev">Предыдущие беременности</label>
+        <select id="prev"><option value="none">Не было</option><option value="ok">Были роды без осложнений</option><option value="cs">Кесарево сечение меньше 18 месяцев назад</option><option value="comp">Были осложнения: преэклампсия, преждевременные роды, диабет беременных</option><option value="mis">Два и более выкидыша или замершие беременности</option><option value="ect">Внематочная беременность</option></select>
+        <label for="gen">Наследственные болезни в семье или родство между партнёрами?</label>
+        <select id="gen"><option value="no">Нет / не знаю о таких</option><option value="yes">Да</option></select>
+        <label for="rh">Группа крови и резус</label>
+        <select id="rh"><option value="pos">Резус положительный</option><option value="neg">Резус отрицательный</option><option value="unk">Не знаю</option></select>
+      </div>
+
+      <div class="qs" data-s="2">
+        <h3 style="margin-top:10px">Мужчина</h3>
+        <div class="two">
+          <div><label for="hM">Рост, см</label><input type="number" id="hM" min="140" max="220" value="178" inputmode="numeric"></div>
+          <div><label for="wM">Вес, кг</label><input type="number" id="wM" min="40" max="250" value="80" inputmode="numeric"></div>
+        </div>
+        <label for="smM">Курение (включая вейпы, IQOS)</label>
+        <select id="smM"><option value="no">Не курит</option><option value="yes">Курит</option></select>
+        <label for="alM">Алкоголь</label>
+        <select id="alM"><option value="no">Не пьёт или редко</option><option value="yes">Регулярно</option></select>
+        <label for="heat">Частая баня, сауна, горячие ванны, ноутбук на коленях, работа в жаре?</label>
+        <select id="heat"><option value="no">Нет</option><option value="yes">Да</option></select>
+        <label for="mHealth">Здоровье</label>
+        <select id="mHealth"><option value="ok">Без особенностей</option><option value="chronic">Есть хронические болезни или постоянные лекарства</option><option value="uro">Были урологические проблемы, травмы, операции, свинка во взрослом возрасте</option><option value="steroid">Принимает или принимал анаболики, тестостерон</option></select>
+        <label for="mUro">Когда последний раз был у уролога/андролога?</label>
+        <select id="mUro"><option value="never">Не помню / никогда</option><option value="gt1">Больше года назад</option><option value="lt1">Меньше года назад</option></select>
+      </div>
+
+      <div class="qs" data-s="3">
+        <h3 style="margin-top:10px">Прививки женщины</h3>
+        <label for="rub">Краснуха</label>
+        <select id="rub"><option value="unk">Не знаю</option><option value="vac">Привита (есть данные) или есть антитела</option><option value="ill">Болела (подтверждено)</option></select>
+        <label for="var">Ветряная оспа</label>
+        <select id="var"><option value="ill">Болела</option><option value="vac">Привита</option><option value="unk">Не знаю / не болела</option></select>
+        <label for="hepb">Гепатит B</label>
+        <select id="hepb"><option value="vac">Привита</option><option value="unk">Не знаю / не привита</option></select>
+        <label for="dt">Дифтерия и столбняк: последняя прививка</label>
+        <select id="dt"><option value="lt10">Менее 10 лет назад</option><option value="gt10">Более 10 лет назад / не знаю</option></select>
+        <label for="flu">Попытки придутся на осень–зиму?</label>
+        <select id="flu"><option value="yes">Да</option><option value="no">Нет</option></select>
+      </div>
+
+      <div class="qnav"><button type="button" class="btn ghost" id="qPrev">Назад</button><button type="button" class="btn" id="qNext">Далее</button></div>
+    </div>
+
+    <div id="qres">
+      <div class="card">
+        <div class="score"><div><div class="small muted" style="font-weight:700">Пунктов в личном плане</div><div style="font-size:34px;font-weight:800;color:var(--g);line-height:1.1" id="qCount">—</div></div><div style="flex:1"><div class="small muted" id="qMix"></div></div></div>
+        <div class="small" style="margin-top:8px" id="qBmi"></div>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Мой план действий</h3><div id="qList"></div></div>
+    </div>
+  </div>
+  <p class="hint">Анкета не ставит диагнозов и не заменяет консультацию врача. Её задача — подсказать, что обсудить и сделать заранее.</p>
+</section>
+
+<!-- ================= 3. STAGES ================= -->
+<style>
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+.st.cur{border-color:var(--g);box-shadow:0 0 0 4px var(--g-s)}
+.st summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;min-height:52px}
+.st summary::-webkit-details-marker{display:none}
+.st summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--muted);line-height:1}
+.st[open] summary::after{content:"–"}
+.st .num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--g-s);color:var(--g);display:grid;place-items:center;font-weight:800}
+.st.cur .num{background:var(--g);color:var(--onacc)}
+.st .h{font-weight:800;font-size:17px;line-height:1.3}.st .dt{font-size:13.5px;color:var(--muted);font-weight:600}
+.now{display:none;background:var(--g);color:var(--onacc);font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.st.cur .now{display:inline-block}
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;padding:0 18px 18px}
+.sb>div{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px}
+.sb h4{margin:0 0 4px;font-size:13.5px;color:var(--g)}.sb h4.her{color:var(--p)}.sb h4.both{color:var(--a)}
+.sb ul{margin:4px 0 0;padding-left:18px}
+.sgoal{padding:0 18px 4px;font-size:15px;color:var(--muted)}
+</style>
+<section id="stages" class="band">
+  <h2>Этапы подготовки</h2>
+  <p class="sub">Для каждого этапа — цель и конкретные действия для неё, для него и для пары. Даты рассчитаны от вашего месяца начала попыток; текущий этап подсвечен.</p>
+  <div id="stList"></div>
+</section>
+
+<!-- ================= 4. FAMILY ================= -->
+<section id="family" class="band">
+  <h2>Семья, документы и быт</h2>
+  <p class="sub">Немедицинские шаги, которые лучше сделать до беременности: потом на них не будет ни сил, ни времени.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Наш семейный статус</h3>
+      <label for="fam" style="margin-top:0">Выберите</label>
+      <select id="fam"><option value="married">Состоим в браке</option><option value="plan">Планируем брак</option><option value="no">Не планируем брак</option></select>
+      <ul id="famList" style="margin-top:12px"></ul>
+    </div>
+    <div class="card">
+      <h3>Документы и доступы</h3>
+      <ul>
+        <li>Подтверждённая учётная запись на <b>Госуслугах</b> у обоих — через неё запись к врачам, больничные, заявления.</li>
+        <li>Действующий <b>полис ОМС</b> и прикрепление к поликлинике и женской консультации по месту проживания. При смене фамилии полис нужно переоформить.</li>
+        <li><b>СНИЛС</b> у обоих, актуальные паспортные данные во всех системах.</li>
+        <li>Карта «Мир» — на неё приходят все пособия.</li>
+        <li>Если прописка в другом регионе — заранее решить вопрос регистрации: от неё зависят региональные меры поддержки.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Работа</h3>
+      <ul>
+        <li>Декретные считают по официальному заработку за <b>два календарных года до года ухода в декрет</b>. Если беременность планируется — важна «белая» зарплата в эти годы.</li>
+        <li>Для полного пособия нужно не меньше 6 месяцев официального стажа.</li>
+        <li>Если планируете сменить работу — лучше до беременности: беременную нельзя уволить, но испытательный срок и адаптация проще без токсикоза.</li>
+        <li>Работа с вредными условиями — заранее узнать о переводе на безопасную работу.</li>
+        <li>Партнёру: если он может взять отпуск по уходу за ребёнком, важна и его официальная работа.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Жильё, деньги, быт</h3>
+      <ul>
+        <li>Подушка безопасности: хотя бы 3–6 месяцев расходов — декретные приходят не сразу.</li>
+        <li>Где будете жить с ребёнком, нужен ли ремонт — крупный ремонт лучше закончить до беременности (краска, растворители, пыль).</li>
+        <li>Кто сможет помогать после родов: родственники, няня, график партнёра.</li>
+        <li>Домашние животные: кошачий лоток после наступления беременности — только в перчатках или делегировать партнёру.</li>
+        <li>Если планируете поездки — лучше до беременности или во II триместре; уточните страховку.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:26px">Разговор пары: что обсудить заранее</h3>
+  <div class="card"><div class="cbs" id="talk"></div><div class="hint">Отметьте, что уже обсудили. Ответы остаются только у вас.</div></div>
+</section>
+
+<!-- ================= 5. CYCLE ================= -->
+<style>
+.cy{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:16px;align-items:start}
+@media (max-width:800px){.cy{grid-template-columns:1fr}}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.mh{font-weight:800;margin-bottom:6px}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mg div{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font-size:13.5px;font-weight:600}
+.mg .wd{font-size:11.5px;color:var(--muted);aspect-ratio:auto;padding:2px 0}
+.mg .pr{background:var(--p-s);color:var(--p)}.mg .fe{background:var(--g-s);color:var(--g)}.mg .ov{background:var(--g);color:var(--onacc)}.mg .ts{outline:2px solid var(--a);outline-offset:-2px;color:var(--a)}
+.mg .td{text-decoration:underline;font-weight:800}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:10px}.lg span{display:inline-flex;gap:6px;align-items:center}.lg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.cyl{list-style:none;padding:0;margin:0}.cyl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;margin:0}.cyl li b{white-space:nowrap}
+</style>
+<section id="cycle" class="band">
+  <h2>Фертильное окно</h2>
+  <p class="sub">Когда начнутся попытки: зачатие возможно в 6 дней цикла — 5 дней до овуляции и день овуляции. При регулярном цикле овуляция бывает примерно за 14 дней до следующих месячных.</p>
+  <div class="cy">
+    <div class="card">
+      <label for="lp" style="margin-top:0">Первый день последних месячных</label><input type="date" id="lp">
+      <div class="two"><div><label for="cl">Длина цикла, дней</label><input type="number" id="cl" min="21" max="40" value="28" inputmode="numeric"></div><div><label for="pl">Месячные длятся, дней</label><input type="number" id="pl" min="2" max="9" value="5" inputmode="numeric"></div></div>
+      <ul class="cyl" id="cyList" style="margin-top:14px"></ul>
+      <div class="note ok small">Лучше всего — близость каждые 1–2 дня в фертильное окно. Подстраивать всё под день овуляции не обязательно: регулярная близость 2–3 раза в неделю тоже даёт хорошие шансы и меньше стресса.</div>
+    </div>
+    <div class="card"><div class="months" id="mon"></div>
+      <div class="lg"><span><i style="background:var(--p-s)"></i>месячные (прогноз)</span><span><i style="background:var(--g-s)"></i>фертильные дни</span><span><i style="background:var(--g)"></i>овуляция</span><span><i style="outline:2px solid var(--a);outline-offset:-2px"></i>день теста</span></div>
+      <p class="hint">Расчёт по календарю приблизителен. Точнее — тесты на овуляцию (ЛГ) или УЗИ-мониторинг по назначению врача. При нерегулярном цикле календарный метод не подходит — обратитесь к гинекологу.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. HELP ================= -->
+<section id="help" class="band">
+  <h2>Если не получается</h2>
+  <p class="sub">Около 80–85% пар зачинают в течение года регулярных попыток. Когда идти к врачу, зависит от возраста.</p>
+  <div class="grid g3" id="helpAge"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>С чего начинается обследование пары</h3><ol>
+      <li><b>Мужчина:</b> спермограмма — быстрый и недорогой первый шаг; мужской фактор встречается примерно в половине случаев.</li>
+      <li><b>Женщина:</b> гормоны в начале цикла, подтверждение овуляции, УЗИ малого таза.</li>
+      <li>Проверка проходимости маточных труб — по назначению.</li>
+      <li>Лечение найденных причин; при необходимости — направление на ВРТ.</li></ol></div>
+    <div class="card"><h3>Бесплатно по ОМС</h3><ul>
+      <li>Репродуктивная диспансеризация для мужчин и женщин 18–49 лет — в поликлинике и женской консультации.</li>
+      <li>Обследование и лечение бесплодия в женской консультации.</li>
+      <li>ЭКО по ОМС: направление выдаёт женская консультация после обследования, решение принимает региональная комиссия. Очередь может занять месяцы — не откладывайте первый визит.</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= 7. MYTHS ================= -->
+<section id="myths" class="band">
+  <h2>Частые ошибки и мифы</h2>
+  <p class="sub">Что мешает подготовке или зря тратит деньги и нервы.</p>
+  <div id="mythList"></div>
+</section>
+
+<!-- ================= 8. CHECKLISTS ================= -->
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:inherit;font-weight:700;font-size:14.5px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--g);border-color:var(--g);color:var(--onacc)}
+.chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);font-weight:500;margin:0;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--g)}
+.chk.done span{text-decoration:line-through;color:var(--muted)}
+.chk small{display:block;color:var(--muted);font-size:13.5px}
+.cgh{font-weight:800;color:var(--p);margin:16px 0 2px;font-size:15px}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 10px}.prog span{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+</style>
+<section id="checklist" class="band">
+  <h2>Чек-листы</h2>
+  <p class="sub">Отдельно для неё, для него и для пары. Отметки сохраняются в этом браузере.</p>
+  <div class="tabs" id="clTabs"><button type="button" data-t="her" class="on">Для неё</button><button type="button" data-t="him">Для него</button><button type="button" data-t="both">Вместе</button></div>
+  <div class="card">
+    <div class="small"><b id="clCount">0</b> из <span id="clAll">0</span> выполнено</div>
+    <div class="prog"><span id="clBar"></span></div>
+    <div id="clBox"></div>
+    <button class="btn ghost" id="clReset" type="button" style="margin-top:14px">Сбросить отметки этого списка</button>
+  </div>
+</section>
+
+<section class="band" id="contacts">
+  <h2>Куда обращаться</h2>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><h3>Женская консультация</h3><p>Прегравидарная подготовка, репродуктивная диспансеризация, обследование при бесплодии, направление на ЭКО. Запись — через Госуслуги или «Госуслуги Здоровье».</p></div>
+    <div class="card"><h3>Поликлиника</h3><p>Терапевт, диспансеризация, прививки, уролог для мужчины. Сертификат о прививках — у терапевта или через Госуслуги.</p></div>
+    <div class="card"><h3>Медико-генетическая консультация</h3><p>По направлению гинеколога: наследственные болезни в семье, возраст 35+, привычное невынашивание.</p></div>
+  </div>
+  <p class="hint" style="margin:26px 0 10px">Составлено по клиническим рекомендациям и методическим материалам Минздрава РФ (прегравидарная подготовка, диспансеризация для оценки репродуктивного здоровья, вакцинация при планировании беременности) на декабрь 2026 года. Это справочный материал, а не медицинская консультация: дозировки витаминов, лекарства и прививки — только по назначению врача.</p>
+</section>
+</main>
+
+<script>
+{
+const DAY=86400000,TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const MS=["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+const MN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const $=id=>document.getElementById(id);
+const add=(d,n)=>new Date(d.getTime()+n*DAY);
+const addM=(d,m)=>{const r=new Date(d);r.setMonth(r.getMonth()+m);return r};
+const fmt=d=>d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();
+const fm=d=>MS[d.getMonth()]+" "+d.getFullYear();
+const fmL=d=>MON[d.getMonth()]+" "+d.getFullYear();
+const iso=d=>{const m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- plan calendar ---------- */
+const defT=addM(new Date(TODAY.getFullYear(),TODAY.getMonth(),1),6);
+$("tMonth").value=store.get("pp_t")||(defT.getFullYear()+"-"+String(defT.getMonth()+1).padStart(2,"0"));
+["ageF","ageM"].forEach(id=>{const s=store.get("pp_"+id);if(s)$(id).value=s});
+function T(){const v=$("tMonth").value;if(!v)return defT;const p=v.split("-");return new Date(+p[0],+p[1]-1,1)}
+const ages=()=>({f:parseInt($("ageF").value,10)||30,m:parseInt($("ageM").value,10)||32});
+
+function laneItems(t,a){
+  const helpM=a.f>=40?0:a.f>=35?6:12;
+  return [
+   [addM(t,-12),"Решение и разговор пары; семейный статус, работа, жильё","Этап 1","both","k"],
+   [addM(t,-12),"Плановые визиты к специалистам при хронических болезнях; крупное лечение зубов","","her",""],
+   [addM(t,-7),"Последний срок начать прививку от гепатита B (схема 0–1–6 мес.), если не привита","дедлайн","her","dl"],
+   [addM(t,-6),"Репродуктивная диспансеризация по ОМС — обоим; анализы и терапевт","Этап 2","both","k"],
+   [addM(t,-6),"Анализ на антитела к краснухе и ветрянке, проверка прививок","","her",""],
+   [addM(t,-2),"Последний срок прививки от краснухи / кори (не позднее чем за 2 мес.)","дедлайн","her","dl"],
+   [addM(t,-3),"Начать фолиевую кислоту (не позднее чем за 3 мес.), йод — по назначению","Этап 3","her","k"],
+   [addM(t,-3),"Ему: отказ от курения, алкоголя, перегрева — сперматозоиды созревают около 74 дней","","him",""],
+   [addM(t,-1),"Финальный визит к гинекологу: результаты, лекарства, отмена контрацепции","Этап 4","both","k"],
+   [t,"Начало попыток: фертильное окно, витамины продолжаем","Этап 5","both","k"],
+   [addM(t,helpM||1),helpM?("Если беременность не наступила — к гинекологу и на спермограмму ("+(helpM===12?"до 35 лет — через 12 мес.":"35+ — через 6 мес.")+")"):"40+: к репродуктологу уже сейчас, не дожидаясь попыток","Этап 6","both","dl"]
+  ];
+}
+function plan(){
+  store.set("pp_t",$("tMonth").value);store.set("pp_ageF",$("ageF").value);store.set("pp_ageM",$("ageM").value);
+  const t=T(),a=ages();const months=Math.round((t-TODAY)/DAY/30.44*10)/10;
+  $("cnt").textContent=months<=0?"уже пора":(months<1?Math.max(1,Math.round((t-TODAY)/DAY))+" дн.":Math.floor(months)+" мес.");
+  $("cntNote").textContent="Начало попыток: "+MN[t.getMonth()].toLowerCase()+" "+t.getFullYear();
+  let w="";
+  if(months<3&&months>0)w='<div class="note warn small">До начала попыток меньше 3 месяцев. Фолиевую кислоту лучше начать уже сейчас, а прививку от краснухи (если нужна) — сделать и выждать 2 месяца. Можно сдвинуть дату на 2–3 месяца.</div>';
+  else if(months<=0)w='<div class="note warn small">Если вы уже пытаетесь — начните фолиевую кислоту сегодня и пройдите базовые обследования параллельно.</div>';
+  else if(months>=6)w='<div class="note ok small">Времени достаточно, чтобы спокойно пройти все этапы.</div>';
+  if(a.f>=40)w+='<div class="note danger small">В 40+ лучше сразу записаться к гинекологу-репродуктологу: оценить овариальный резерв до начала попыток.</div>';
+  else if(a.f>=35)w+='<div class="note info small">После 35: к врачу — если нет беременности через 6 месяцев попыток; обсудите консультацию генетика.</div>';
+  $("tooSoon").innerHTML=w;
+  let nx=false;
+  const it=laneItems(t,a).sort((x,y)=>x[0]-y[0]);
+  $("lane").innerHTML=it.map(x=>{const past=addM(x[0],1)<=TODAY&&x[0]<t;let c=x[4]+(past?" past":"");if(!past&&!nx&&x[0]>=new Date(TODAY.getFullYear(),TODAY.getMonth(),1)){c+=" nxt";nx=true}
+    const who=x[3]==="her"?'<span class="tag her">она</span>':x[3]==="him"?'<span class="tag him">он</span>':'<span class="tag both">вместе</span>';
+    return '<li class="'+c+'"><span class="d">'+fm(x[0])+'</span><span class="dot"></span><span><span class="t">'+x[1]+' '+who+'</span>'+(x[2]?'<div class="s">'+x[2]+'</div>':"")+'</span></li>'}).join("");
+  stages();quiz();
+}
+
+/* ---------- stages ---------- */
+const ST=[
+ {o:-99,e:-6,h:"За 12 месяцев и раньше · решение",goal:"Договориться о планах, закрыть «долгие» дела и начать менять образ жизни.",
+  her:["Плановый визит к гинекологу, если не была больше года.","При хронических болезнях — профильный врач: добиться стабильного состояния, подобрать лекарства, разрешённые при беременности.","Лечение зубов, особенно крупное (импланты, удаление).","Начать нормализацию веса: снижение или набор займёт время.","Если нужна прививка от гепатита B — начать за 7+ месяцев."],
+  him:["Обследоваться у терапевта, при проблемах — у уролога.","Начать отказ от курения — это занимает месяцы.","Снизить алкоголь, наладить спорт и сон."],
+  both:["Обсудить планы, ожидания, роли (раздел «Разговор пары»).","Решить вопрос семейного статуса, жилья, работы.","Подтвердить Госуслуги, ОМС, прикрепление к поликлинике."]},
+ {o:-6,e:-3,h:"За 6 месяцев · обследования и прививки",goal:"Пройти обследования, вылечить найденное и сделать нужные прививки с запасом по времени.",
+  her:["Репродуктивная диспансеризация по ОМС: гинеколог, осмотр груди, мазки, онкоцитология; с 2026 года — тест на ВПЧ и жидкостная цитология (21–49 лет).","Анализы: общий анализ крови, ферритин, глюкоза, ТТГ, группа крови и резус, ВИЧ, сифилис, гепатиты B и C, антитела к краснухе (IgG), при необходимости — к ветрянке.","УЗИ органов малого таза и молочных желёз — по назначению.","Терапевт: давление, вес, хронические болезни. Стоматолог.","Прививки: краснуха/корь — не позднее чем за 2 месяца до зачатия; ветрянка — с выдержкой минимум месяц; дифтерия-столбняк — если прошло больше 10 лет."],
+  him:["Репродуктивная диспансеризация по ОМС: уролог или андролог, при показаниях — спермограмма, анализы на инфекции, УЗИ.","Анализы на ВИЧ, сифилис, гепатиты B и C, группа крови и резус (особенно если у неё резус отрицательный).","Лечение найденных инфекций — вместе с партнёршей."],
+  both:["Обсудить результаты с врачами, вылечить инфекции (оба партнёра одновременно).","При наследственных болезнях, родстве, 35+ — консультация генетика.","Запланировать отпуск или поездки до беременности."]},
+ {o:-3,e:-1,h:"За 3 месяца · витамины и образ жизни",goal:"Подготовить организм: фолаты должны накопиться, а у мужчины созреть новые сперматозоиды.",
+  her:["Фолиевая кислота 400 мкг в день — минимум за 3 месяца и весь I триместр (больше — только по назначению).","Йод — по назначению врача: в России многие регионы с дефицитом йода. Витамин D — по уровню в крови.","Без алкоголя и курения; кофеин — до 200 мг в день (1–2 чашки).","Пересмотреть лекарства с врачом — опасные заменить заранее.","Физическая активность 150 минут в неделю, сон 7–9 часов."],
+  him:["Без курения и алкоголя минимум 3 месяца.","Без бань, саун, горячих ванн и ноутбука на коленях — перегрев снижает качество спермы.","Не принимать анаболики и тестостерон — они подавляют выработку спермы.","Вес, спорт, сон — так же, как ей."],
+  both:["Общий режим: здоровое питание, меньше фастфуда, рыба 1–2 раза в неделю (с низким содержанием ртути).","Убрать из быта растворители, пестициды; крупный ремонт — закончить."]},
+ {o:-1,e:0,h:"За 1 месяц · финальная проверка",goal:"Убедиться, что всё готово, и спокойно перейти к попыткам.",
+  her:["Финальный визит к гинекологу: результаты анализов, интервалы после прививок соблюдены.","Отмена контрацепции: таблетки можно прекратить в любой момент (после отмены цикл может восстанавливаться 1–3 месяца), спираль удаляет врач.","Начать отмечать цикл в календаре или приложении.","Купить тесты на беременность, при желании — тесты на овуляцию."],
+  him:["Продолжать здоровый режим — он важен все месяцы попыток."],
+  both:["Обсудить, кому и когда сообщать о беременности.","Договориться о близости без давления и «графика по команде»."]},
+ {o:0,e:6,h:"Попытки",goal:"Регулярная близость, особенно в фертильное окно, и продолжение витаминов.",
+  her:["Продолжать фолиевую кислоту.","Перед рентгеном, новыми лекарствами, прививками — предупреждать врача, что планируете беременность.","Задержка 1–2 дня — тест; положительный — к гинекологу в первые недели, учёт до 12 недель."],
+  him:["Не возвращаться к курению и перегреву.","Лучше без длительного воздержания: оптимально каждые 1–3 дня."],
+  both:["Близость каждые 1–2 дня в фертильное окно или 2–3 раза в неделю постоянно.","Не зацикливаться: у здоровой пары шанс в каждом цикле — около 20–25%."]},
+ {o:6,e:99,h:"Если не получается",goal:"Не терять время: вовремя начать обследование пары.",
+  her:["До 35 лет — к гинекологу через 12 месяцев попыток; 35–39 — через 6 месяцев; 40+ — сразу.","Сразу к врачу при нерегулярном цикле, сильных болях, эндометриозе, операциях на органах малого таза в прошлом."],
+  him:["Спермограмма — первым делом. Мужской фактор встречается примерно в половине случаев."],
+  both:["Обследование и лечение бесплодия — бесплатно в женской консультации; ЭКО по ОМС — по направлению.","Психологическая поддержка — нормальная часть процесса."]}
+];
+function stages(){
+  const t=T(),mNow=(TODAY-t)/DAY/30.44;
+  $("stList").innerHTML=ST.map((s,i)=>{const cur=mNow>=s.o&&mNow<s.e;const a=s.o<-90?null:addM(t,s.o),b=s.e>90?null:addM(t,s.e);
+    const when=a&&b?fm(a)+" – "+fm(b):a?"с "+fm(a):"до "+fm(b);
+    const blk=(h,c,arr)=>'<div><h4 class="'+c+'">'+h+'</h4><ul>'+arr.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>';
+    return '<details class="st'+(cur?" cur":"")+'"'+(cur?" open":"")+'><summary><span class="num">'+(i+1)+'</span><span><span class="h">'+s.h+'<span class="now">сейчас</span></span><div class="dt">'+when+'</div></span></summary><p class="sgoal">'+s.goal+'</p><div class="sb">'+blk("Для неё","her",s.her)+blk("Для него","",s.him)+blk("Вместе","both",s.both)+'</div></details>'}).join("");
+}
+
+/* ---------- quiz ---------- */
+const CHR=[["diab","Сахарный диабет"],["thyr","Болезни щитовидной железы"],["hyp","Повышенное давление"],["epi","Эпилепсия"],["auto","Аутоиммунные болезни (волчанка, ревматоидный артрит и др.)"],["psy","Депрессия, тревожное расстройство (с лечением)"],["kid","Болезни почек или сердца"],["gyn","Эндометриоз, миома, СПКЯ"]];
+const MED=[["iso","Изотретиноин (от акне)"],["val","Вальпроаты (противосудорожные)"],["war","Варфарин"],["ace","Ингибиторы АПФ или сартаны (от давления)"],["mtx","Метотрексат"],["oth","Другие лекарства постоянно"]];
+const TALK=["Почему мы хотим ребёнка именно сейчас и готовы ли оба","Как распределим домашние дела и уход за малышом","Кто и сколько будет в отпуске по уходу (может и отец)","Финансы: бюджет, подушка безопасности, крупные покупки","Где будем жить, нужен ли ремонт или переезд","Кто из близких сможет помогать","Отношение к обследованиям, ЭКО, если не получится сразу","Карьерные планы обоих на ближайшие 2–3 года","Как будем поддерживать друг друга, если попытки затянутся","Кому и когда расскажем о беременности"];
+const cbHtml=(arr,pfx)=>arr.map(x=>'<label class="cb"><input type="checkbox" id="'+pfx+x[0]+'"><span>'+x[1]+'</span></label>').join("");
+$("chronic").innerHTML=cbHtml(CHR,"c_");$("meds").innerHTML=cbHtml(MED,"m_");
+$("talk").innerHTML=TALK.map((x,i)=>'<label class="cb"><input type="checkbox" id="t_'+i+'"><span>'+x+'</span></label>').join("");
+const QS=["hF","wF","cyc","smF","alF","gyn","job","prev","gen","rh","hM","wM","smM","alM","heat","mHealth","mUro","rub","var","hepb","dt","flu"];
+const CBS=[...CHR.map(x=>"c_"+x[0]),...MED.map(x=>"m_"+x[0]),...TALK.map((x,i)=>"t_"+i)];
+try{const s=JSON.parse(store.get("pp_q")||"null");if(s){QS.forEach(id=>{if(s[id]!=null)$(id).value=s[id]});CBS.forEach(id=>{if(s[id]!=null)$(id).checked=s[id]})}}catch(e){}
+let qstep=0;
+function showQ(i){qstep=Math.max(0,Math.min(3,i));document.querySelectorAll(".qs").forEach(s=>s.classList.toggle("on",+s.dataset.s===qstep));document.querySelectorAll("#qBtns button").forEach(b=>{const k=+b.dataset.s;b.classList.toggle("on",k===qstep);b.classList.toggle("done",k<qstep)});$("qPrev").style.visibility=qstep?"visible":"hidden";$("qNext").textContent=qstep===3?"Показать план":"Далее"}
+document.querySelectorAll("#qBtns button").forEach(b=>b.addEventListener("click",()=>showQ(+b.dataset.s)));
+$("qPrev").addEventListener("click",()=>showQ(qstep-1));
+$("qNext").addEventListener("click",()=>{if(qstep<3){showQ(qstep+1);$("qform").scrollIntoView({block:"start"})}else $("qres").scrollIntoView({block:"start"})});
+const v=id=>$(id).value, c=id=>$(id).checked;
+
+function quiz(){
+  try{const s={};QS.forEach(id=>s[id]=v(id));CBS.forEach(id=>s[id]=c(id));store.set("pp_q",JSON.stringify(s))}catch(e){}
+  const t=T(),a=ages(),L=[];
+  const P=(lv,txt,sub,when)=>L.push({lv,txt,sub:sub||"",when});
+  const bmi=(h,w)=>w/((h/100)**2);
+  const bF=bmi(+v("hF")||165,+v("wF")||60), bM=bmi(+v("hM")||178,+v("wM")||80);
+  // age
+  if(a.f>=40)P("u","Записаться к гинекологу-репродуктологу до начала попыток","Оценка овариального резерва (АМГ, УЗИ), обсуждение сроков. Консультация генетика.",addM(t,-6));
+  else if(a.f>=35)P("i","Обсудить с гинекологом консультацию генетика и пренатальный скрининг","После 35 — к врачу, если нет беременности через 6 месяцев попыток.",addM(t,-6));
+  if(a.m>=45)P("o","Мужчине — спермограмма заранее","С возрастом качество спермы снижается; это быстрый и недорогой анализ.",addM(t,-3));
+  // BMI
+  if(bF<18.5)P("i","Набрать вес до нормы (ИМТ 18,5–25)","Недостаток веса нарушает овуляцию. Поможет терапевт или диетолог.",addM(t,-6));
+  else if(bF>=30)P("i","Снизить вес хотя бы на 5–10%","Ожирение повышает риски диабета беременных, преэклампсии и затрудняет зачатие. Проверить глюкозу и давление.",addM(t,-6));
+  else if(bF>=25)P("o","Снизить вес к нормальному ИМТ, если получится","Даже небольшое снижение облегчает зачатие и течение беременности.",addM(t,-6));
+  if(bM>=30)P("o","Ему — снизить вес","Ожирение у мужчин снижает качество спермы.",addM(t,-3));
+  // cycle
+  if(v("cyc")==="irr")P("u","К гинекологу до начала попыток: нерегулярный цикл","Нужно найти причину (СПКЯ, щитовидная железа, пролактин); календарный расчёт овуляции не подойдёт.",addM(t,-6));
+  if(v("cyc")==="none")P("u","Срочно к гинекологу: нет месячных больше 3 месяцев","Отсутствие менструаций нужно обследовать до планирования.",TODAY);
+  if(v("cyc")==="horm")P("o","Решить с гинекологом, когда отменить контрацептивы","Отмена — за 1–3 месяца до попыток, чтобы оценить собственный цикл.",addM(t,-2));
+  // habits
+  if(v("smF")==="yes")P("u","Бросить курить (включая вейпы и IQOS)","Курение снижает фертильность и повышает риски выкидыша, преждевременных родов и низкого веса малыша. Помощь — у терапевта, бесплатно.",addM(t,-6));
+  if(v("alF")==="yes")P("i","Отказаться от алкоголя","Безопасной дозы при беременности нет, а в первые недели о ней ещё не знают.",addM(t,-3));
+  if(v("smM")==="yes")P("i","Ему — бросить курить минимум за 3 месяца","Курение ухудшает сперму; пассивное курение вредит ей и ребёнку.",addM(t,-3));
+  if(v("alM")==="yes")P("i","Ему — снизить алкоголь минимум за 3 месяца","Новые сперматозоиды созревают около 74 дней.",addM(t,-3));
+  if(v("heat")==="yes")P("i","Ему — без бань, саун и перегрева за 3 месяца","Перегрев временно снижает количество и подвижность сперматозоидов.",addM(t,-3));
+  if(v("mHealth")==="steroid")P("u","Ему — прекратить анаболики и тестостерон, сходить к андрологу","Они подавляют выработку спермы; восстановление может занять месяцы.",addM(t,-6));
+  if(v("mHealth")==="uro")P("i","Ему — уролог-андролог и спермограмма заранее","Перенесённые травмы, операции, свинка могут влиять на фертильность.",addM(t,-6));
+  if(v("mHealth")==="chronic")P("o","Ему — обсудить лекарства с врачом","Некоторые препараты влияют на сперму.",addM(t,-6));
+  if(v("mUro")!=="lt1")P("o","Ему — репродуктивная диспансеризация по ОМС","Уролог/андролог, при показаниях спермограмма и анализы на инфекции — бесплатно.",addM(t,-6));
+  // gyn
+  if(v("gyn")!=="lt1")P("i","Ей — репродуктивная диспансеризация по ОМС","Гинеколог, осмотр груди, мазки, онкоцитология и тест на ВПЧ — бесплатно в женской консультации.",addM(t,-6));
+  if(v("job")==="yes")P("i","Оценить вредные факторы на работе","Химия, излучение, ночные смены, тяжести — обсудить с врачом и работодателем перевод или защиту ещё до беременности.",addM(t,-3));
+  // chronic
+  const CH={diab:["u","Диабет: компенсация до зачатия","Эндокринолог: целевой гликированный гемоглобин, подбор терапии; без компенсации растёт риск пороков развития."],
+   thyr:["i","Щитовидная железа: эндокринолог, контроль ТТГ","Дозу гормонов часто нужно скорректировать заранее и в начале беременности."],
+   hyp:["u","Давление: подобрать препараты, разрешённые при беременности","Кардиолог или терапевт заменит опасные лекарства заранее."],
+   epi:["u","Эпилепсия: невролог до планирования","Подбор безопасной терапии и повышенная доза фолиевой кислоты — только по назначению."],
+   auto:["u","Аутоиммунная болезнь: ревматолог, стойкая ремиссия","Беременность лучше планировать в ремиссии, с разрешёнными препаратами."],
+   psy:["i","Психиатр/психотерапевт: план лечения на беременность","Не отменяйте лекарства резко сами — это опасно; врач подберёт безопасную схему."],
+   kid:["u","Болезни почек или сердца: профильный специалист","Оценка рисков и подготовка; иногда нужна плановая беременность под наблюдением центра."],
+   gyn:["i","Эндометриоз, миома, СПКЯ: план с гинекологом","Иногда лечение нужно до попыток; при СПКЯ — контроль веса и овуляции."]};
+  CHR.forEach(x=>{if(c("c_"+x[0])){const q=CH[x[0]];P(q[0],q[1],q[2],addM(t,-12))}});
+  const MD={iso:["u","Изотретиноин: прекратить заранее","Вызывает тяжёлые пороки развития. Минимальный перерыв до зачатия — по инструкции препарата (обычно не меньше месяца); надёжная контрацепция до этого."],
+   val:["u","Вальпроаты: срочно к неврологу","Высокий риск пороков развития; замена препарата — только врачом и заранее."],
+   war:["u","Варфарин: обсудить замену с врачом","Опасен в начале беременности; обычно переводят на другие препараты."],
+   ace:["u","Ингибиторы АПФ / сартаны: заменить","Противопоказаны при беременности; врач подберёт другие препараты от давления."],
+   mtx:["u","Метотрексат: прекратить заранее","Обычно требуется перерыв не менее 3 месяцев до зачатия — и для женщин, и для мужчин."],
+   oth:["i","Проверить все постоянные лекарства с врачом","Включая БАДы и травы: часть из них нельзя при беременности."]};
+  MED.forEach(x=>{if(c("m_"+x[0])){const q=MD[x[0]];P(q[0],q[1],q[2],addM(t,-6))}});
+  // history
+  const PR={cs:["i","Кесарево меньше 18 месяцев назад","Рекомендуемый интервал до следующей беременности — не менее 18–24 месяцев; оценка рубца на УЗИ."],
+   comp:["i","Были осложнения прошлой беременности","Обсудить с гинекологом профилактику (например, при преэклампсии в прошлом) — заранее."],
+   mis:["u","Два и более выкидыша — обследование до планирования","Гинеколог: причины невынашивания, при необходимости генетика и гематолог."],
+   ect:["u","Внематочная в прошлом — гинеколог до попыток","Оценка проходимости труб; при задержке — сразу УЗИ, чтобы исключить повтор."]};
+  if(PR[v("prev")]){const q=PR[v("prev")];P(q[0],q[1],q[2],addM(t,-6))}
+  if(v("gen")==="yes")P("i","Консультация генетика","По направлению гинеколога: оценка риска и выбор обследований.",addM(t,-6));
+  if(v("rh")==="unk")P("o","Узнать группу крови и резус обоих","Если у неё резус отрицательный, а у него положительный — понадобится наблюдение за антителами и профилактика.",addM(t,-6));
+  if(v("rh")==="neg")P("i","Резус отрицательный: определить резус партнёра","Врач заранее спланирует профилактику резус-конфликта.",addM(t,-6));
+  // vaccines
+  if(v("rub")==="unk")P("u","Краснуха: сдать анализ на антитела IgG","Нет антител — прививка не позднее чем за 2 месяца до зачатия (живая вакцина, на это время — надёжная контрацепция).",addM(t,-6));
+  if(v("var")==="unk")P("i","Ветрянка: анализ на антитела, при отсутствии — прививка","Живая вакцина: после неё выдержать минимум месяц до зачатия (срок уточнит врач).",addM(t,-6));
+  if(v("hepb")==="unk")P("i","Гепатит B: прививка по схеме 0–1–6 месяцев","Начать не позднее чем за 7 месяцев до беременности.",addM(t,-7));
+  if(v("dt")==="gt10")P("o","Ревакцинация от дифтерии и столбняка","Каждые 10 лет; сделать до беременности.",addM(t,-3));
+  if(v("flu")==="yes")P("o","Прививка от гриппа в сезон","Безопасна и до, и во время беременности; защищает и малыша в первые месяцы.",addM(t,-1));
+  // always
+  P("i","Фолиевая кислота 400 мкг в день","Минимум за 3 месяца до зачатия и весь I триместр; дозу и йод уточнить у врача.",addM(t,-3));
+  const ord={u:0,i:1,o:2};L.sort((x,y)=>ord[x.lv]-ord[y.lv]||x.when-y.when);
+  const lbl={u:"Срочно",i:"Важно",o:"Полезно"};
+  const cnt={u:0,i:0,o:0};L.forEach(x=>cnt[x.lv]++);
+  $("qCount").textContent=L.length;
+  $("qMix").innerHTML='<span class="lv u">Срочно '+cnt.u+'</span> <span class="lv i">Важно '+cnt.i+'</span> <span class="lv o">Полезно '+cnt.o+'</span>';
+  $("qBmi").innerHTML="ИМТ: она — <b>"+bF.toFixed(1).replace(".",",")+"</b>, он — <b>"+bM.toFixed(1).replace(".",",")+"</b> (норма 18,5–25)";
+  $("qList").innerHTML=L.map(x=>{const w=x.when<=TODAY?"сейчас":"до "+fmL(x.when);return '<div class="act"><span class="lv '+x.lv+'">'+lbl[x.lv]+'</span><div><div class="t">'+x.txt+'</div><div class="s">'+x.sub+' <b>Срок: '+w+'.</b></div></div></div>'}).join("");
+}
+QS.forEach(id=>{$(id).addEventListener("input",quiz);$(id).addEventListener("change",quiz)});
+CBS.forEach(id=>$(id).addEventListener("change",quiz));
+
+/* ---------- family ---------- */
+const FAM={married:["Если меняли фамилию — обновить паспорт, полис ОМС, СНИЛС, данные у работодателя и в банке до беременности.","Отец записывается в свидетельство о рождении автоматически.","Доходы мужа учитываются в семейном доходе для пособий по нуждаемости."],
+ plan:["Решите, когда регистрировать брак: смена фамилии потребует переоформить документы — удобнее до беременности.","После брака доход мужа будет учитываться в пособиях по нуждаемости — это может повлиять на право на них.","Если брак будет после рождения — отцовство устанавливается совместным заявлением в ЗАГС."],
+ no:["Отцовство устанавливается совместным заявлением в ЗАГС — при регистрации рождения или заранее, во время беременности.","Без установленного отцовства отец не сможет взять отпуск по уходу за ребёнком, а у ребёнка не будет прав наследования и алиментов от отца.","Доход партнёра без брака не учитывается в пособиях по нуждаемости.","Обсудите заранее, как будете делить расходы и где будет зарегистрирован ребёнок."]};
+function fam(){store.set("pp_fam",$("fam").value);$("famList").innerHTML=FAM[$("fam").value].map(x=>'<li>'+x+'</li>').join("")}
+if(store.get("pp_fam"))$("fam").value=store.get("pp_fam");
+$("fam").addEventListener("change",fam);
+
+/* ---------- cycle ---------- */
+$("lp").value=store.get("pp_lp")||iso(add(TODAY,-10));
+if(store.get("pp_cl"))$("cl").value=store.get("pp_cl");
+if(store.get("pp_pl"))$("pl").value=store.get("pp_pl");
+function cyc(){
+  store.set("pp_lp",$("lp").value);store.set("pp_cl",$("cl").value);store.set("pp_pl",$("pl").value);
+  const p=($("lp").value||iso(TODAY)).split("-"),lp=new Date(+p[0],+p[1]-1,+p[2]);
+  const L=Math.min(40,Math.max(21,parseInt($("cl").value,10)||28)),PL=Math.min(9,Math.max(2,parseInt($("pl").value,10)||5));
+  const marks={};const key=d=>d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
+  const cycles=[];
+  for(let k=0;k<4;k++){const st=add(lp,k*L),ov=add(st,L-14);cycles.push({st,ov,fs:add(ov,-5),test:add(st,L+1)});
+    for(let i=0;i<PL;i++)marks[key(add(st,i))]="pr";for(let i=-5;i<=0;i++)marks[key(add(ov,i))]=i===0?"ov":"fe";{const tk=key(add(st,L+1));marks[tk]=(marks[tk]?marks[tk]+" ":"")+"ts"}}
+  const next=cycles.find(x=>add(x.ov,1)>=TODAY)||cycles[0];
+  $("cyList").innerHTML='<li><span>Фертильное окно</span><b>'+next.fs.getDate()+" – "+next.ov.getDate()+" "+MON[next.ov.getMonth()]+'</b></li><li><span>Ожидаемая овуляция</span><b>'+fmt(next.ov)+'</b></li><li><span>Тест на беременность — с</span><b>'+fmt(next.test)+'</b></li>';
+  const m0=new Date(next.fs.getFullYear(),next.fs.getMonth(),1);let h="";
+  for(let mm=0;mm<2;mm++){const first=addM(m0,mm),y=first.getFullYear(),mo=first.getMonth(),days=new Date(y,mo+1,0).getDate(),off=(first.getDay()+6)%7;
+    h+='<div><div class="mh">'+MN[mo]+" "+y+'</div><div class="mg">'+["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>'<div class="wd">'+x+'</div>').join("");
+    for(let i=0;i<off;i++)h+='<div></div>';
+    for(let dd=1;dd<=days;dd++){const dt=new Date(y,mo,dd),cl=marks[key(dt)]||"";h+='<div class="'+cl+(dt.getTime()===TODAY.getTime()?" td":"")+'">'+dd+'</div>'}
+    h+='</div></div>'}
+  $("mon").innerHTML=h;
+}
+["lp","cl","pl"].forEach(id=>$(id).addEventListener("input",cyc));
+
+/* ---------- help by age ---------- */
+$("helpAge").innerHTML=[["До 35 лет","Через 12 месяцев","регулярных попыток без беременности — к гинекологу вдвоём."],["35–39 лет","Через 6 месяцев","попыток — к гинекологу; обследование мужчины одновременно."],["40 лет и старше","Сразу","лучше до начала попыток — к репродуктологу."]].map(x=>'<div class="card"><div class="small muted" style="font-weight:700">'+x[0]+'</div><div style="font-size:24px;font-weight:800;color:var(--g)">'+x[1]+'</div><div>'+x[2]+'</div></div>').join("")+
+ '<div class="card" style="background:var(--r-s);border-color:transparent"><div class="small" style="font-weight:700">Не ждите при любом возрасте, если:</div><ul style="margin:6px 0 0"><li>цикл нерегулярный или месячных нет;</li><li>эндометриоз, операции на трубах, перенесённые инфекции малого таза;</li><li>у мужчины были травмы, операции, свинка во взрослом возрасте.</li></ul></div>';
+
+/* ---------- myths ---------- */
+const MY=[
+ ["«Готовиться должна только женщина»","Мужской фактор — примерно половина причин трудностей с зачатием. Ему нужны обследование и 3 месяца здорового режима."],
+ ["Начать фолиевую кислоту, когда тест покажет беременность","Нервная трубка формируется в первые 4 недели после зачатия — часто до того, как о беременности узнают. Начинать нужно минимум за 3 месяца."],
+ ["Мегадозы витаминов «для надёжности»","Лишний витамин A опасен для плода, избыток йода и других добавок тоже вреден. Дозы — по назначению врача."],
+ ["Платные «большие пакеты» анализов для всех","Расширенные панели генов тромбофилии, ТОРЧ-комплексы на все инфекции подряд и «гормоны на всё» здоровым женщинам без показаний не рекомендуются. Базовые обследования бесплатны по ОМС."],
+ ["Резко бросить лекарства, «чтобы не навредить»","Отмена противосудорожных, антидепрессантов, гормонов щитовидной железы без врача опасна. Схему меняет врач заранее."],
+ ["Прививка от краснухи «прямо перед попытками»","Это живая вакцина: после неё нужно выждать не менее 2 месяцев с надёжной контрацепцией. Сначала анализ на антитела."],
+ ["Ждать «ещё чуть-чуть» после 35","После 35 к врачу — уже через 6 месяцев попыток, после 40 — сразу. Время в этом возрасте особенно важно."],
+ ["Близость строго по графику в день овуляции","Сперматозоиды живут до 5 дней, поэтому важнее регулярность в фертильное окно. Жёсткий график создаёт стресс у обоих."],
+ ["Пропустить стоматолога","Лечение зубов во время беременности ограничено; воспаления во рту связаны с осложнениями. Лечите заранее."],
+ ["Рентген, лекарства, прививки без предупреждения","В месяцы попыток всегда говорите врачу, что планируете беременность."]
+];
+$("mythList").innerHTML=MY.map(x=>'<details class="acc"><summary><span style="flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:var(--a-s);color:var(--a)">!</span><span>'+x[0]+'</span></summary><div class="body">'+x[1]+'</div></details>').join("");
+
+/* ---------- checklists ---------- */
+const CL={
+ her:[["За 6–12 месяцев",["Визит к гинекологу / репродуктивная диспансеризация","Терапевт: давление, вес, хронические болезни","Стоматолог: вылечить зубы","Профильные врачи при хронических болезнях","Проверить прививки, сертификат о прививках"]],
+      ["Анализы",["Общий анализ крови, ферритин, глюкоза","ТТГ (щитовидная железа)","Группа крови и резус","ВИЧ, сифилис, гепатиты B и C","Антитела к краснухе (IgG), при необходимости — к ветрянке","Мазки, онкоцитология, тест на ВПЧ","УЗИ малого таза и молочных желёз — по назначению"]],
+      ["Прививки",["Краснуха/корь — не позднее чем за 2 месяца, если нет антител","Ветрянка — если не болела и нет антител","Гепатит B — начать за 7+ месяцев","Дифтерия-столбняк — если больше 10 лет","Грипп — в сезон"]],
+      ["За 3 месяца и ближе",["Фолиевая кислота 400 мкг ежедневно","Йод и витамин D — по назначению","Без алкоголя и курения, кофеин до 200 мг","Пересмотрены лекарства с врачом","Отмена контрацепции согласована с врачом","Приложение или календарь цикла","Тесты на беременность и овуляцию куплены"]]],
+ him:[["Обследование",["Терапевт / диспансеризация","Уролог или андролог (репродуктивная диспансеризация по ОМС)","ВИЧ, сифилис, гепатиты B и C","Группа крови и резус","Спермограмма — при показаниях или после 35–40 лет","Лечение инфекций вместе с партнёршей"]],
+      ["За 3 месяца",["Бросил курить, включая вейпы","Минимум алкоголя","Без бань, саун, горячих ванн, ноутбука на коленях","Без анаболиков и тестостерона","Лекарства обсуждены с врачом","Спорт, сон, вес в норме"]]],
+ both:[["Решения",["Обсудили вопросы из раздела «Разговор пары»","Решили вопрос семейного статуса","Если не в браке — знаем, как установить отцовство","Решили, кто может взять отпуск по уходу"]],
+       ["Документы и быт",["Госуслуги подтверждены у обоих","Полис ОМС действует, прикрепление к поликлинике и консультации","Карта «Мир» есть","Официальная работа и «белая» зарплата","Подушка безопасности на 3–6 месяцев","Ремонт и работа с химией — до беременности","Кошачий лоток — партнёру"]],
+       ["Попытки",["Знаем своё фертильное окно","Знаем, когда идти к врачу, если не получится","Договорились поддерживать друг друга без давления"]]]
+};
+let tab="her",cst={};try{cst=JSON.parse(store.get("pp_cl")||"{}")}catch(e){}
+function drawCl(){let k=0,done=0,h="";CL[tab].forEach(g=>{h+='<div class="cgh">'+g[0]+'</div>';g[1].forEach(it=>{const id=tab+"_"+k++;const on=!!cst[id];if(on)done++;h+='<label class="chk'+(on?" done":"")+'"><input type="checkbox" data-id="'+id+'"'+(on?" checked":"")+'><span>'+it+'</span></label>'})});
+ $("clBox").innerHTML=h;$("clCount").textContent=done;$("clAll").textContent=k;$("clBar").style.width=(k?done/k*100:0)+"%";
+ document.querySelectorAll("#clBox input").forEach(x=>x.addEventListener("change",()=>{cst[x.dataset.id]=x.checked;store.set("pp_cl",JSON.stringify(cst));drawCl()}))}
+document.querySelectorAll("#clTabs button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.t;document.querySelectorAll("#clTabs button").forEach(x=>x.classList.toggle("on",x===b));drawCl()}));
+$("clReset").addEventListener("click",()=>{Object.keys(cst).forEach(k=>{if(k.indexOf(tab+"_")===0)delete cst[k]});store.set("pp_cl",JSON.stringify(cst));drawCl()});
+
+/* ---------- nav ---------- */
+const navs=[...document.querySelectorAll("nav.top a, nav.bot a")];
+const secs=["plan","quiz","stages","family","cycle","help","myths","checklist"].map(id=>$(id));
+let tick=false;
+window.addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=window.scrollY+140;let cur="plan";secs.forEach(s=>{if(s.offsetTop<=y)cur=s.id});navs.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))})},{passive:true});
+
+["tMonth","ageF","ageM"].forEach(id=>{$(id).addEventListener("input",plan);$(id).addEventListener("change",plan)});
+showQ(0);plan();fam();cyc();drawCl();
+}
+</script>
+</body>
+</html>

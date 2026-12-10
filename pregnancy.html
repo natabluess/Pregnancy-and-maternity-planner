@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ru" data-page="pregnancy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="tg-app.js"></script>
+
+<title>Будущей маме в Казани: план и выплаты</title>
+<meta name="claude:search" content="Интерактивный гид для беременной в Казани (Татарстан): личный календарь беременности, план по неделям, все государственные выплаты и пошаговый калькулятор декретных, пособия по уходу и единого пособия, сравнение «мама или папа в декрете», подводные камни и чек-лист. Мягкие розовые и бирюзовые тона, удобно на телефоне.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, спокойный, заботливый; точность в цифрах
+   IDEA: обменная карта беременной — личная карточка с неделями, датами и отметками
+   PICTURE: кольцо срока беременности с триместрами и ключевыми датами
+   COLOUR and TYPE: белый фон, роза #d9536f ведущий, глубокий бирюзовый #1d5a60 опора; Lora + Manrope
+   LAYOUT: одна колонка разделов, на телефоне — нижнее меню */
+:root{color-scheme:light dark;--onacc:light-dark(#fff,#141114);
+--bg:light-dark(#fffafa,#141015);--card:light-dark(#ffffff,#1e181f);--ink:light-dark(#2a1f2d,#f3ebf0);--muted:light-dark(#6f6474,#b7a9b3);
+--line:light-dark(#f0e3e5,#33293a);--rose:light-dark(#d9536f,#f07b94);--rose-s:light-dark(#fde9ed,#3a1d26);
+--teal:light-dark(#1d5a60,#7cc6cc);--teal-s:light-dark(#e3f1f1,#16302f);--amber:light-dark(#b9701d,#f0b465);--amber-s:light-dark(#fdf1df,#33270f);
+--red:light-dark(#b4332a,#ff8a80);--red-s:light-dark(#fce6e3,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lora,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,38px)}h3{font-size:18px;margin:0 0 8px;line-height:1.3}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(30px,5vw,56px) 0 8px}
+.sub{color:var(--muted);margin:8px 0 22px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.note{border-radius:12px;padding:13px 15px;margin:12px 0;font-size:15px}
+.note.warn{background:var(--amber-s)}.note.danger{background:var(--red-s)}.note.ok{background:var(--teal-s)}.note.info{background:var(--rose-s)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin:0 4px 4px 0;white-space:nowrap}
+.p-fed{background:var(--teal-s);color:var(--teal)}.p-reg{background:var(--rose-s);color:var(--rose)}.p-low{background:var(--amber-s);color:var(--amber)}
+label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input[type=range]{padding:0;border:none;accent-color:var(--rose)}
+.hint{font-size:13.5px;color:var(--muted);margin-top:5px}
+.btn{font:inherit;font-weight:700;min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--rose);background:var(--rose);color:var(--onacc);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--rose)}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.acc>summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:700;display:flex;gap:12px;align-items:flex-start;min-height:48px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1;color:var(--muted)}
+details.acc[open]>summary::after{content:"–"}
+details.acc>.body{padding:0 18px 16px;font-size:15.5px}
+.mark{flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--red-s);color:var(--red)}
+ul,ol{padding-left:20px}li{margin:4px 0}
+.home{display:inline-block;margin-bottom:14px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--muted)}.in-tg .home{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--rose-s),var(--bg) 70%);padding:clamp(28px,5vw,52px) 0 26px}
+.hero h1{font-size:clamp(30px,5vw,48px)}
+.hero p{max-width:68ch;margin:12px 0 16px;color:var(--muted);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:600}
+nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:999px}
+nav.top a.on{background:var(--rose-s);color:var(--rose)}
+nav.bot{display:none}
+@media (max-width:760px){
+ nav.top{display:none}
+ body{padding-bottom:76px}
+ nav.bot{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ nav.bot a{text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;text-align:center;padding:6px 2px;border-radius:10px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ nav.bot a i{width:22px;height:4px;border-radius:2px;background:var(--line)}
+ nav.bot a.on{color:var(--rose)}nav.bot a.on i{background:var(--rose)}
+}
+</style>
+<header class="hero"><div class="wrap">
+  <a class="home" href="index.html">← Все гиды</a>
+  <h1>Будущей маме в Казани: план по неделям и все выплаты</h1>
+  <p>Личный календарь беременности, что делать на каждом сроке, расчёт декретных и пособий под вашу ситуацию — включая вариант «папа в отпуске по уходу», — а также подводные камни и чек-лист. Федеральные меры и меры Татарстана.</p>
+  <div class="chips"><span>Актуально на декабрь 2026</span><span>Суммы 2027 года — прогноз</span><span>Республика Татарстан</span></div>
+</div></header>
+
+<nav class="top" aria-label="Разделы"><div class="wrap">
+  <a href="#calendar">Календарь</a><a href="#plan">План по неделям</a><a href="#money">Материальная помощь</a><a href="#tatarstan">Татарстан</a><a href="#pitfalls">Подводные камни</a><a href="#checklist">Чек-лист</a><a href="#contacts">Контакты</a>
+</div></nav>
+<nav class="bot" aria-label="Разделы">
+  <a href="#calendar"><i></i>Календарь</a><a href="#plan"><i></i>План</a><a href="#money"><i></i>Деньги</a><a href="#pitfalls"><i></i>Риски</a><a href="#checklist"><i></i>Чек-лист</a>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= 1. CALENDAR ================= -->
+<style>
+.cal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}
+@media (max-width:760px){.cal{grid-template-columns:1fr}}
+.ringbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{width:170px;height:170px;flex:none}
+.ring text{fill:var(--ink);font-family:Manrope,sans-serif}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--rose);border-color:var(--rose);color:var(--onacc)}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;margin:0}
+.dates li b{white-space:nowrap;text-align:right}
+.dates li.past{opacity:.45}.dates li.next{color:var(--rose);font-weight:700}
+</style>
+<section id="calendar" class="band">
+  <h2>Мой календарь беременности</h2>
+  <p class="sub">Укажите дату первого дня последней менструации или текущий срок. Весь гид — план, сроки подачи и расчёт выплат — подстроится под эти даты.</p>
+  <div class="cal">
+    <div class="card">
+      <div class="ringbox">
+        <svg class="ring" viewBox="0 0 170 170" aria-label="Срок беременности"><g id="ringG"></g><text x="85" y="80" text-anchor="middle" font-size="34" font-weight="800" id="ringW">6</text><text x="85" y="102" text-anchor="middle" font-size="13" id="ringT">недель</text></svg>
+        <div><div class="small muted">Срок сегодня</div><div style="font-size:24px;font-weight:800" id="nowWeek">—</div><div class="small muted" id="nowTri"></div><div class="small" style="margin-top:6px">ПДР: <b id="eddTxt">—</b></div></div>
+      </div>
+      <div class="seg" id="modeSeg" style="margin-top:16px"><button class="on" data-mode="lmp" type="button">По дате ПДМ</button><button data-mode="week" type="button">По текущему сроку</button></div>
+      <div id="lmpBox"><label for="lmp">Первый день последней менструации</label><input type="date" id="lmp"></div>
+      <div id="weekBox" hidden><label for="wk">Срок сегодня, полных недель</label><input type="number" id="wk" min="1" max="42" value="6" inputmode="numeric"></div>
+      <p class="hint">Даты ориентировочные: точный срок ставит врач по УЗИ. Начало декрета — по дате в электронном больничном.</p>
+    </div>
+    <div class="card"><h3>Ключевые даты и дедлайны</h3><ul class="dates" id="dates"></ul></div>
+  </div>
+</section>
+
+<!-- ================= 2. PLAN ================= -->
+<style>
+.tl{position:relative;margin-left:10px;border-left:3px solid var(--line);padding-left:20px}
+.st{position:relative;margin-bottom:14px}
+.st::before{content:"";position:absolute;left:-30px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+.st.cur::before{background:var(--rose);border-color:var(--rose);box-shadow:0 0 0 5px var(--rose-s)}
+.st.cur>details{border-color:var(--rose)}
+.st details{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.st summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:10px;align-items:flex-start;min-height:52px}
+.st summary::-webkit-details-marker{display:none}
+.st summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--muted);line-height:1}
+.st details[open] summary::after{content:"–"}
+.st .wk{font-weight:800;font-size:17px}.st .dt{font-size:13.5px;color:var(--muted);font-weight:600}
+.now{display:none;background:var(--rose);color:var(--onacc);font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.st.cur .now{display:inline-block}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;padding:0 18px 18px}
+.pb>div{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px}
+.pb h4{margin:0 0 4px;font-size:13px;text-transform:none;letter-spacing:0;color:var(--teal)}
+.pb h4.m{color:var(--rose)}.pb h4.d{color:var(--amber)}
+.pb ul{margin:4px 0 0;padding-left:18px}.pb li{margin:3px 0}
+</style>
+<section id="plan" class="band">
+  <h2>План на каждый срок</h2>
+  <p class="sub">Что происходит с малышом и с вами, какие обследования пройти, что подготовить и какие документы и выплаты оформить. Текущий этап открыт и подсвечен.</p>
+  <div class="note danger"><b>Срочно к врачу или 103 / 112</b>, если: кровотечение; сильная или нарастающая боль в животе; подтекание вод; температура выше 38°; сильная головная боль, «мушки» перед глазами, внезапные отёки лица и рук; неукротимая рвота; после 24 недель — малыш перестал шевелиться или шевелится заметно реже.</div>
+  <div class="tl" id="tl"></div>
+  <p class="hint">Медицинская часть составлена по общим клиническим рекомендациям Минздрава РФ и не заменяет консультацию врача. Витамины и добавки — только по назначению.</p>
+</section>
+
+<!-- ================= 3. MONEY ================= -->
+<style>
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.subnav a{flex:none;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.help .card{padding:16px 18px}
+.help .amt{font-size:22px;font-weight:800;color:var(--rose);line-height:1.2;margin:6px 0}
+.help dl{margin:6px 0 0;font-size:14.5px}.help dt{font-weight:700;color:var(--muted);font-size:13px;margin-top:6px}.help dd{margin:0}
+h3.part{font-family:Lora,Georgia,serif;font-size:clamp(21px,3vw,26px);margin:34px 0 6px}
+</style>
+<section id="money" class="band">
+  <h2>Материальная помощь</h2>
+  <p class="sub">Все выплаты, личный расчёт и пошаговые инструкции.</p>
+  <div class="subnav"><a href="#help-all">Все виды помощи</a><a href="#mycalc">Мой расчёт</a><a href="#howto">Как оформить</a></div>
+
+  <h3 class="part" id="help-all">Все виды помощи</h3>
+  <p class="sub" style="margin-top:4px"><span class="pill p-fed">федеральная</span><span class="pill p-reg">Татарстан</span><span class="pill p-low">при низком доходе</span></p>
+  <div class="help" id="helpCards"></div>
+  <div class="note info small">ПМ — прожиточный минимум. В Татарстане на 2027 год: на душу населения 17 193 ₽, для трудоспособных 18 740 ₽, для детей 16 677 ₽. Суммы 2027 года, рассчитанные из них, — оценка; назначает и считает Соцфонд.</div>
+
+<!-- ---- WIZARD ---- -->
+<style>
+.wiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media (max-width:900px){.wiz{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.steps button{font:inherit;font-size:13px;font-weight:700;min-height:44px;border:none;border-radius:10px;background:var(--bg);color:var(--muted);cursor:pointer;padding:6px 4px;line-height:1.2}
+.steps button.on{background:var(--rose);color:var(--onacc)}.steps button.done{background:var(--rose-s);color:var(--rose)}
+.wstep{display:none}.wstep.on{display:block}
+.wstep h3{margin-top:10px}
+.wnav{display:flex;gap:8px;justify-content:space-between;margin-top:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+.res-total{background:linear-gradient(140deg,var(--rose-s),var(--card));}
+.big{font-size:clamp(30px,6vw,40px);font-weight:800;color:var(--rose);line-height:1.1;white-space:nowrap}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.ico.y{background:var(--teal-s);color:var(--teal)}.ico.m{background:var(--amber-s);color:var(--amber)}.ico.n{background:var(--red-s);color:var(--red)}
+.row .t{font-weight:700;line-height:1.35}.row .s{font-size:14px;color:var(--muted)}.row .a{font-weight:800;white-space:nowrap;text-align:right}
+.flow{list-style:none;padding:0;margin:0}
+.flow li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px;margin:0}
+.flow li b{color:var(--teal)}
+.vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.var{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.var.best{border:2px solid var(--teal)}
+.var h4{margin:0 0 2px;font-size:15.5px}.var .who{font-size:13px;color:var(--muted);margin-bottom:8px}
+.var .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:14px;padding:3px 0}
+.var .ln span:last-child{white-space:nowrap;font-weight:700}
+.var .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:800}
+.badge{display:inline-block;background:var(--teal);color:var(--onacc);font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.carebar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:6px 0 4px;background:var(--line)}
+.carebar span{display:block;height:100%}
+#tips li{margin:7px 0;font-size:15px}
+</style>
+  <h3 class="part" id="mycalc">Мой расчёт</h3>
+  <p class="sub" style="margin-top:4px">Ответьте на вопросы в четырёх шагах. Расчёт справа (на телефоне — ниже) обновляется сразу. Ответы уже заполнены под её ситуацию: работает официально, не замужем, у партнёра пока нет официальной работы. Проверьте и поправьте цифры.</p>
+  <div class="wiz">
+    <div class="card" id="wform">
+      <div class="steps" id="stepBtns">
+        <button type="button" data-s="0" class="on">1. Вы</button><button type="button" data-s="1">2. Семья</button><button type="button" data-s="2">3. Отец</button><button type="button" data-s="3">4. Уход</button>
+      </div>
+
+      <div class="wstep on" data-s="0">
+        <h3>Работа и доход мамы</h3>
+        <label for="wJob">Как вы работаете?</label>
+        <select id="wJob">
+          <option value="emp">По трудовому договору (официально)</option>
+          <option value="emp_student">По трудовому договору и учусь очно</option>
+          <option value="student">Не работаю, учусь очно</option>
+          <option value="ip_ins">ИП, платила добровольные взносы в СФР за 2026 год</option>
+          <option value="ip">ИП без добровольного страхования</option>
+          <option value="self">Самозанятая</option>
+          <option value="none">Не работаю</option>
+        </select>
+        <div id="salBlock">
+          <label for="wSal">Зарплата в месяц до вычета НДФЛ, ₽</label>
+          <input type="number" id="wSal" min="0" step="1000" value="60000" inputmode="numeric">
+          <div class="hint">Знаете только сумму «на руки» — разделите её на 0,87. Если зарплата меняется, укажите среднюю.</div>
+          <div class="two">
+            <div><label for="wM25">Месяцев работы в 2025</label><input type="number" id="wM25" min="0" max="12" value="12" inputmode="numeric"></div>
+            <div><label for="wM26">Месяцев работы в 2026</label><input type="number" id="wM26" min="0" max="12" value="12" inputmode="numeric"></div>
+          </div>
+          <label for="wStz">Общий официальный стаж (у всех работодателей)</label>
+          <select id="wStz"><option value="ge6">6 месяцев и больше</option><option value="lt6">Меньше 6 месяцев</option></select>
+        </div>
+        <label for="wTwins">Сколько малышей ожидается?</label>
+        <select id="wTwins"><option value="no">Один</option><option value="yes">Двойня</option></select>
+      </div>
+
+      <div class="wstep" data-s="1">
+        <h3>Семья и учёт</h3>
+        <label for="wMar">Семейное положение</label>
+        <select id="wMar">
+          <option value="single">Не замужем, брак не планируем</option>
+          <option value="plan_before">Планируем брак до родов</option>
+          <option value="plan_after">Планируем брак после рождения</option>
+          <option value="married">Уже замужем</option>
+          <option value="divorced">Разведена</option>
+        </select>
+        <label for="wKids">Сколько детей до 18 лет уже есть?</label>
+        <input type="number" id="wKids" min="0" max="10" value="0" inputmode="numeric">
+        <label for="wOther">Другие доходы за последние 12 месяцев: подработка, проценты по вкладам, аренда, алименты, ₽</label>
+        <input type="number" id="wOther" min="0" step="1000" value="0" inputmode="numeric">
+        <label for="wProp">Есть значительное имущество? (2+ квартиры, 2+ машины, крупные вклады)</label>
+        <select id="wProp"><option value="no">Нет</option><option value="yes">Да или не уверена</option></select>
+        <div class="two">
+          <div><label for="wRegW">На какой неделе встанете на учёт?</label><input type="number" id="wRegW" min="4" max="30" value="8" inputmode="numeric"></div>
+          <div><label for="wApply">Заявление на единое пособие подам</label><select id="wApply"><option value="in30">В течение 30 дней после учёта</option><option value="late">Позже</option></select></div>
+        </div>
+        <label for="wReg">Постоянная регистрация (прописка) в Татарстане?</label>
+        <select id="wReg"><option value="yes">Да</option><option value="no">Нет, в другом регионе</option></select>
+      </div>
+
+      <div class="wstep" data-s="2">
+        <h3>Отец ребёнка</h3>
+        <label for="wDRec">Будет ли он записан отцом в свидетельстве о рождении?</label>
+        <select id="wDRec"><option value="yes">Да (брак или установление отцовства)</option><option value="no">Нет</option></select>
+        <div id="dadBlock">
+          <label for="wDJob">Его работа</label>
+          <select id="wDJob">
+            <option value="plan">Сейчас без официальной работы, планирует устроиться</option>
+            <option value="emp">Уже работает по трудовому договору</option>
+            <option value="none">Без официальной работы и не планирует</option>
+            <option value="self">Самозанятый / ИП</option>
+          </select>
+          <div id="dStartBox"><label for="wDStart">С какого месяца он будет работать официально?</label><select id="wDStart"></select></div>
+          <div id="dSalBox">
+            <label for="wDSal">Его зарплата в месяц до НДФЛ, ₽</label>
+            <input type="number" id="wDSal" min="0" step="1000" value="70000" inputmode="numeric">
+            <div class="two">
+              <div><label for="wD25">Его офиц. заработок за 2025, ₽</label><input type="number" id="wD25" min="0" step="1000" value="0" inputmode="numeric"></div>
+              <div><label for="wD26">Его офиц. заработок за 2026, ₽</label><input type="number" id="wD26" min="0" step="1000" value="0" inputmode="numeric"></div>
+            </div>
+            <label for="wDPrior">Его официальный стаж до этой работы, месяцев</label>
+            <input type="number" id="wDPrior" min="0" value="0" inputmode="numeric">
+            <div class="hint">Стаж нужен для правила «меньше 6 месяцев стажа — пособие не выше минимума».</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wstep" data-s="3">
+        <h3>Кто сидит с малышом после декрета</h3>
+        <div class="note info small">140 дней отпуска по беременности и родам — только мамины. Отпуск по уходу за ребёнком (пособие до 1,5 лет) может взять мама или папа, его можно делить.</div>
+        <label for="wPlan">План</label>
+        <select id="wPlan">
+          <option value="mom">Мама всё время до 1,5 лет</option>
+          <option value="dad">Папа сразу после декрета мамы</option>
+          <option value="split">Сначала мама, потом папа</option>
+        </select>
+        <div id="splitBox"><label for="wMomM">Сколько месяцев отпуска по уходу берёт мама: <b id="wMomMv">6</b></label><input type="range" id="wMomM" min="0" max="15" step="1" value="6"></div>
+        <div id="handBox">
+          <label for="wMomAfter">Что делает мама, когда отпуск у папы?</label>
+          <select id="wMomAfter"><option value="full">Выходит на работу на полный день</option><option value="part">Выходит на неполный день (≈50%)</option><option value="home">Остаётся дома без пособия</option></select>
+          <label for="wDadDur">Что делает папа во время своего отпуска?</label>
+          <select id="wDadDur"><option value="none">Не работает, сидит с ребёнком</option><option value="part">Работает неполный день (≈50%)</option><option value="full">Работает полный день (закон это разрешает)</option></select>
+          <label for="wNanny">Если оба работают — расходы на няню в месяц, ₽</label>
+          <input type="number" id="wNanny" min="0" step="1000" value="0" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="wnav"><button type="button" class="btn ghost" id="wPrev">Назад</button><button type="button" class="btn" id="wNext">Далее</button></div>
+    </div>
+
+    <div id="wres">
+      <div class="card res-total">
+        <div class="small muted" style="font-weight:700">Государственные выплаты от беременности до 1,5 лет ребёнка</div>
+        <div class="big" id="rTotal">—</div>
+        <div class="small" style="margin-top:6px">+ материнский капитал: <b id="rMk">—</b></div>
+        <div class="hint">Только выплаты со статусом «положено» в вашем плане ухода. Без зарплат и маткапитала.</div>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Ваши выплаты</h3><div id="rList"></div></div>
+      <div class="card" style="margin-top:12px"><h3>Когда придут деньги</h3><ul class="flow" id="rFlow"></ul></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px" id="momdad">
+    <h3>Мама или папа: сравнение вариантов</h3>
+    <p class="small muted" style="margin:0 0 10px">Доход семьи от рождения до 1,5 лет: пособия + зарплаты на руки − няня. Декретные мамы входят во все варианты. Условия «что делает мама/папа» берутся из шага 4.</p>
+    <div id="careCmp"></div>
+    <div class="vars" id="rVars" style="margin-top:12px"></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>Рекомендации по вашей ситуации</h3><ul id="tips" style="margin:0"></ul></div>
+
+  <h3 class="part" id="howto">Как оформить каждую выплату</h3>
+  <div id="howtoList"></div>
+</section>
+
+<!-- ================= 4. TATARSTAN ================= -->
+<section id="tatarstan" class="band">
+  <h2>Помощь Татарстана</h2>
+  <p class="sub">Дополнительно к федеральным выплатам. Для большинства мер нужна постоянная регистрация в республике.</p>
+  <div class="grid g2">
+    <div class="card"><span class="pill p-reg">РТ</span><h3>Беременной студентке</h3><div style="font-size:24px;font-weight:800;color:var(--rose)">100 000 ₽</div><p>Единовременно, с сентября 2025 года. Условия: гражданство РФ, постоянная регистрация в РТ, очное обучение в колледже или вузе республики, учёт по беременности. Куда: Минтруд РТ, органы соцзащиты, Госуслуги РТ. Совместима со студенческими декретными от СФР.</p></div>
+    <div class="card"><span class="pill p-reg">РТ</span><h3>Молодой маме в селе</h3><div style="font-size:24px;font-weight:800;color:var(--rose)">100 000 ₽</div><p>При рождении первого ребёнка у мамы до 25 лет (при двойне — 200 000 ₽), если она живёт в сельской местности или пгт РТ не менее 3 лет; подать до 6 месяцев после рождения.</p><div class="note warn small">Жительницам Казани не положено.</div></div>
+    <div class="card"><span class="pill p-reg">РТ</span><h3>На будущее: 350 000 ₽ за второго ребёнка</h3><p>Новая мера для мам младше 25 лет при рождении второго и следующих детей — планируется с 1 января 2027 года. По проекту: постоянное проживание в РТ, нет долгов по налогам, обращение в течение 6 месяцев. На декабрь 2026 финансирование ещё не подтверждено — следите за новостями.</p></div>
+    <div class="card"><span class="pill p-reg">РТ</span><h3>Ещё в республике</h3><ul><li>«Социальная няня» для студентов с детьми.</li><li>Ежемесячная выплата на третьего ребёнка до 3 лет (2026: 15 615 ₽) при доходе до 2 ПМ на человека.</li><li>Молочная кухня для малышей из малообеспеченных семей (в Казани 22 пункта выдачи).</li><li>Пункты проката детских вещей.</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= 5. PITFALLS ================= -->
+<style>
+.pitgrp{font-weight:800;color:var(--teal);margin:22px 0 8px;font-size:15px}
+</style>
+<section id="pitfalls" class="band">
+  <h2>Подводные камни</h2>
+  <p class="sub">Из-за чего теряют деньги или получают меньше. Сгруппировано по темам.</p>
+  <div id="pitList"></div>
+</section>
+
+<!-- ================= 6. CHECKLIST ================= -->
+<style>
+.chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line);font-weight:500;margin:0;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--teal)}
+.chk.done span{text-decoration:line-through;color:var(--muted)}
+.chk small{display:block;color:var(--muted);font-size:13.5px}
+.cgh{font-weight:800;color:var(--rose);margin:18px 0 2px;font-size:15px}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 14px}.prog span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+</style>
+<section id="checklist" class="band">
+  <h2>Чек-лист</h2>
+  <p class="sub">Отметки сохраняются в этом браузере на этом устройстве.</p>
+  <div class="card">
+    <div class="small"><b id="clCount">0</b> из <span id="clAll">0</span> выполнено</div>
+    <div class="prog"><span id="clBar"></span></div>
+    <div id="cl"></div>
+    <button class="btn ghost" id="clReset" type="button" style="margin-top:14px">Сбросить отметки</button>
+  </div>
+</section>
+
+<!-- ================= 7. CONTACTS ================= -->
+<section id="contacts" class="band">
+  <h2>Куда обращаться</h2>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><h3>Соцфонд (СФР)</h3><p>Единый контакт-центр: <b>8 800 100-00-01</b>, бесплатно. Декретные, пособия, маткапитал.</p><a href="https://sfr.gov.ru/branches/tatarstan/">sfr.gov.ru — отделение по РТ</a></div>
+    <div class="card"><h3>Госуслуги</h3><p>Подача заявлений, статус, электронные больничные, сведения о доходах и стаже.</p><a href="https://www.gosuslugi.ru">gosuslugi.ru</a> · <a href="https://uslugi.tatarstan.ru">uslugi.tatarstan.ru</a></div>
+    <div class="card"><h3>Минтруд РТ</h3><p>Республиканские выплаты, Республиканский центр материальной помощи.</p><a href="https://mtsz.tatarstan.ru">mtsz.tatarstan.ru</a></div>
+    <div class="card"><h3>МФЦ Казани</h3><p>Если удобнее подать лично: федеральные и республиканские меры.</p></div>
+    <div class="card"><h3>Женская консультация</h3><p>Учёт, справки, электронный больничный, родовой сертификат.</p></div>
+    <div class="card"><h3>Трудовая инспекция</h3><p>Если работодатель нарушает права беременной или отца в отпуске по уходу.</p></div>
+  </div>
+  <p class="hint" style="margin:26px 0 10px">Гид составлен по открытым источникам (СФР и его отделение по РТ, Минтруд России, постановления Кабмина РТ, профильные издания) на 10 декабря 2026 года. Это справочный материал, а не юридическая или медицинская консультация. Суммы 2027 года — объявленные и прогнозные значения: перед подачей сверяйтесь с Госуслугами или СФР.</p>
+</section>
+</main>
+
+<script>
+{
+const DAY=86400000, TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const MS=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const MSN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const fmt=d=>d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();
+const fs=d=>d.getDate()+" "+MS[d.getMonth()];
+const fm=d=>MS[d.getMonth()]+" "+d.getFullYear();
+const add=(d,n)=>new Date(d.getTime()+n*DAY);
+const addM=(d,m)=>{const r=new Date(d);r.setMonth(r.getMonth()+m);return r};
+const mb=(a,b)=>(b-a)/DAY/30.4;
+const rub=n=>Math.round(n).toLocaleString("ru-RU")+" ₽";
+const iso=d=>{const m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const $=id=>document.getElementById(id);
+
+/* ---------- constants ---------- */
+const MROT=28935, PM_CAP=17193, PM_WORK=18740, PM_CHILD=16677, LUMP=30400, MK1=778500;
+const BASE={2024:2225000,2025:2759000,2026:2979000,2027:3311000,2028:3576000};
+const CARE_MIN=MROT*0.4, CARE_NONWORK=11395, MAXSDZ27=7860.27, MAXCARE27=95580.88;
+const yd=y=>(y%4===0?366:365);
+
+/* ---------- calendar ---------- */
+let mode="lmp";
+$("lmp").value=store.get("g2_lmp")||iso(add(TODAY,-42));
+document.querySelectorAll("#modeSeg button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll("#modeSeg button").forEach(x=>x.classList.toggle("on",x===b));$("lmpBox").hidden=mode!=="lmp";$("weekBox").hidden=mode!=="week";all()}));
+function getLmp(){if(mode==="week"){return add(TODAY,-(parseInt($("wk").value,10)||0)*7)}const v=$("lmp").value;if(!v)return add(TODAY,-42);const p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function D(){const L=getLmp();return{L,edd:add(L,280),w12:add(L,84),mat:add(L,210),weeks:Math.floor((TODAY-L)/DAY/7),days:Math.round((TODAY-L)/DAY)}}
+
+function ring(days){
+  const r=70,c=85,arc=(a0,a1,col,w)=>{const p=a=>[c+r*Math.sin(a*2*Math.PI),c-r*Math.cos(a*2*Math.PI)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return'<path d="M'+x0+' '+y0+' A'+r+' '+r+' 0 '+((a1-a0)>.5?1:0)+' 1 '+x1+' '+y1+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>'};
+  const f=Math.max(0,Math.min(.999,days/280));
+  let s=arc(0,.3,"var(--line)",12)+arc(.305,.695,"var(--line)",12)+arc(.7,.999,"var(--line)",12);
+  if(f>0.003)s+=arc(0,f,"var(--rose)",12);
+  $("ringG").innerHTML=s;
+}
+function cal(){
+  const d=D();if(mode==="lmp")store.set("g2_lmp",$("lmp").value);
+  const w=d.weeks,dd=d.days%7;
+  $("nowWeek").textContent=d.days<0?"дата в будущем":(w+" нед. "+(dd>0?dd+" дн.":""));
+  $("ringW").textContent=Math.max(0,w);
+  $("nowTri").textContent=w<14?"I триместр":w<28?"II триместр":w<=42?"III триместр":"";
+  $("eddTxt").textContent=fmt(d.edd);ring(d.days);
+  const it=[
+    ["Встать на учёт — последний день для единого пособия",add(d.L,83)],
+    ["Первый скрининг (УЗИ + анализ крови)",add(d.L,77)],
+    ["Можно подавать на единое пособие беременной",d.w12],
+    ["Второе скрининговое УЗИ",add(d.L,133)],
+    ["Глюкозотолерантный тест (24–28 нед.)",add(d.L,168)],
+    ["Начало декрета, больничный лист (30 нед.)",d.mat],
+    ["Сумка в роддом готова (36 нед.)",add(d.L,252)],
+    ["Предполагаемая дата родов",d.edd],
+    ["Регистрация рождения — до",addM(d.edd,1)],
+    ["Конец декрета / начало отпуска по уходу",add(d.edd,70)],
+    ["Пособие при рождении — подать до",addM(d.edd,6)],
+    ["Пособие по уходу — до 1,5 лет ребёнка",addM(d.edd,18)]
+  ];
+  it.sort((a,b)=>a[1]-b[1]);
+  let nextDone=false;
+  $("dates").innerHTML=it.map(x=>{const past=x[1]<TODAY;let cls=past?"past":"";if(!past&&!nextDone){cls="next";nextDone=true}return'<li class="'+cls+'"><span>'+x[0]+'</span><b>'+fmt(x[1])+'</b></li>'}).join("");
+  stages(d);
+}
+
+/* ---------- plan by weeks ---------- */
+const P=[
+ {f:4,t:10,h:"4–10 недель · начало пути",
+  baby:["Около 6 недель на УЗИ видно сердцебиение, эмбрион ~4–5 мм.","К 10 неделям ~3 см: закладываются все органы, формируются ручки и ножки."],
+  mom:["Тошнота, утомляемость, сонливость, чувствительная грудь, частое мочеиспускание — это норма.","Откажитесь от алкоголя и курения; кофеин — не больше 1–2 чашек в день.","Избегайте сырого мяса и рыбы, непастеризованных сыров; не убирайте кошачий лоток без перчаток (токсоплазмоз).","Фолиевая кислота и йод — по назначению врача."],
+  med:["Постановка на учёт: анализы крови (группа и резус, общий, биохимия, глюкоза, ВИЧ, сифилис, гепатиты B и C, антитела к краснухе), мочи, мазки.","Осмотры терапевта, стоматолога, ЭКГ — по направлению консультации."],
+  todo:["Выбрать женскую консультацию и записаться (Госуслуги или «Госуслуги Здоровье»).","Встать на учёт с запасом, на 7–10 неделе.","Попросить справку о постановке на учёт в ранние сроки."],
+  money:["Дедлайн: учёт до 12 недель — условие единого пособия беременной.","Проверить родовой сертификат в Госуслугах.","Завести карту «Мир», если её нет.","Посчитать в разделе «Мой расчёт», что положено."]},
+ {f:10,t:14,h:"10–14 недель · первый скрининг",
+  baby:["К 12 неделям ~6 см и ~14 г, органы сформированы, малыш активно двигается (пока не ощущается).","Начинает работать щитовидная железа, видны пальчики."],
+  mom:["Тошнота обычно стихает к 13–14 неделям.","Начните следить за весом и давлением, больше гуляйте."],
+  med:["Комбинированный скрининг I триместра в 11–13 нед. 6 дн.: УЗИ + анализ крови (ХГЧ, PAPP-A) — оценка рисков хромосомных нарушений и преэклампсии."],
+  todo:["Записаться на скрининг заранее — окно короткое.","Решить, когда сообщить работодателю: справка о беременности включает трудовые гарантии."],
+  money:["С 12 недель — подать на единое пособие беременной; при подаче в течение 30 дней после учёта платят с месяца постановки.","Студентке очной формы в РТ — подать на 100 000 ₽."]},
+ {f:14,t:21,h:"14–21 неделя · второй триместр",
+  baby:["Растёт быстро: к 20 неделям ~25 см (с ножками) и ~300 г.","На УЗИ в 16–20 недель обычно видно пол.","Первые шевеления при первой беременности — около 18–20 недель."],
+  mom:["Больше сил, живот становится заметен.","Нужно больше железа и кальция — питание или препараты по назначению.","Лечите зубы во II триместре — это безопаснее всего."],
+  med:["Второе скрининговое УЗИ в 19–21 неделю: подробная проверка анатомии малыша, плаценты, шейки матки.","Посещения врача — примерно раз в 3–4 недели."],
+  todo:["Записаться на бесплатные курсы для будущих родителей в консультации.","Если не планируете брак, обсудите с отцом установление отцовства при регистрации рождения."],
+  money:["Проверить в Госуслугах сведения о зарплате за 2025–2026: это база декретных.","Обсудить с работодателем ежегодный отпуск до или после декрета."]},
+ {f:21,t:28,h:"21–28 недель · активный рост",
+  baby:["К 24 неделям ~600 г; к 28 — около 1 кг и 35–37 см.","Открывает глаза, слышит голоса и музыку, есть режим сна и бодрствования."],
+  mom:["Могут быть изжога, боли в спине, отёки ног, тренировочные схватки.","Спите на боку, носите удобную обувь, пейте достаточно воды."],
+  med:["Глюкозотолерантный тест в 24–28 недель (выявление гестационного диабета).","Повторные анализы крови и мочи.","При резус-отрицательной крови — контроль антител и профилактика антирезусным иммуноглобулином около 28 недель по назначению."],
+  todo:["Выбрать роддом (по родовому сертификату — любой), узнать про экскурсии.","Составить список вещей для малыша, начать покупки.","Решить, кто будет в отпуске по уходу — мама или папа (см. «Мой расчёт»)."],
+  money:["Если планируется брак — посчитать, как он повлияет на единое пособие.","Папе, если он устраивается на работу, — помнить про 6 месяцев стажа для полного пособия."]},
+ {f:28,t:32,h:"28–32 недели · декрет с 30 недель",
+  baby:["К 32 неделям ~1,7 кг и ~42 см, набирает жир, тренирует дыхание и глотание."],
+  mom:["Одышка, частые походы в туалет, сложнее спать.","Отдыхайте, не поднимайте тяжёлое."],
+  med:["УЗИ III триместра с допплерометрией в 30–34 недели.","Анализы на ВИЧ, сифилис, гепатиты — повторно.","Визиты — каждые 2 недели."],
+  todo:["В 30 недель врач открывает электронный больничный — проверить в Госуслугах.","Написать работодателю заявление на отпуск по беременности и родам.","Начать собирать сумку в роддом."],
+  money:["Декретные платит Соцфонд на карту «Мир», обычно в течение 10 рабочих дней после сведений от работодателя.","Ежегодный отпуск можно присоединить к декрету."]},
+ {f:32,t:37,h:"32–37 недель · подготовка к родам",
+  baby:["К 36 неделям ~2,6–2,9 кг, обычно переворачивается головкой вниз.","Лёгкие почти созрели."],
+  mom:["Живот опускается ближе к родам, становится легче дышать.","Учитесь отличать тренировочные схватки от настоящих."],
+  med:["КТГ — запись сердцебиения малыша, обычно с 32 недель.","Мазки и анализы перед родами, визиты каждую неделю или две."],
+  todo:["Сумка готова к 36 неделям: документы, вещи для мамы и малыша, автокресло для выписки.","Документы в роддом: паспорт, полис ОМС, СНИЛС, обменная карта (родовой сертификат — электронный).","Выбрать детскую поликлинику, договориться о помощи после родов."],
+  money:["Проверить, что декретные пришли полностью.","Папе — подготовить заявление на отпуск по уходу, если он берёт его сразу после декрета мамы."]},
+ {f:37,t:42,h:"37–42 недели · роды",
+  baby:["Доношенный малыш: в среднем 3,2–3,6 кг и 50–52 см."],
+  mom:["Признаки начала родов: регулярные схватки каждые 5–7 минут, излитие вод, выделение слизистой пробки.","Ехать в роддом: регулярные схватки, отошли воды, кровотечение, малыш затих."],
+  med:["После 40–41 недели врач может направить на госпитализацию для наблюдения."],
+  todo:["Держать телефон заряженным, документы — в сумке.","Обсудить с партнёром, кто и как сообщит работодателю о родах."],
+  money:["При осложнённых родах роддом открывает дополнительный больничный на 16 дней — декретные доплатят."]},
+ {f:42,t:52,h:"Первые 2 месяца после родов",
+  baby:["В роддоме: неонатальный скрининг (кровь из пяточки), проверка слуха, прививки от гепатита B и БЦЖ — с вашего согласия.","Патронаж медсестры дома, педиатр в 1 месяц."],
+  mom:["Восстановление около 6 недель; осмотр в консультации после родов.","Помощь с грудным вскармливанием — консультант или педиатр.","Если подавленность и тревога держатся больше 2 недель — скажите врачу: послеродовая депрессия лечится."],
+  med:["Прикрепить малыша к поликлинике, оформить полис ОМС ребёнку."],
+  todo:["Зарегистрировать рождение в течение месяца (ЗАГС или Госуслуги), при необходимости — установить отцовство.","Записать малыша в очередь в детский сад через Госуслуги — можно сразу после рождения."],
+  money:["Пособие при рождении — до 6 месяцев.","Отпуск по уходу — со следующего дня после окончания декрета (мама или папа).","Маткапитал, единое пособие на ребёнка — проверить уведомления или подать.","Заявление на налоговый вычет на ребёнка — работодателю."]},
+ {f:52,t:9999,h:"2 месяца – 1,5 года",
+  baby:["Плановые осмотры педиатра каждый месяц до года, прививки по национальному календарю."],
+  mom:["При выходе на работу с ребёнком до 1,5 лет — оплачиваемые перерывы на кормление не реже чем каждые 3 часа по 30 минут.","Маму с ребёнком до 3 лет нельзя уволить по инициативе работодателя (кроме ликвидации)."],
+  med:["Контроль восстановления, при необходимости — консультации специалистов."],
+  todo:["Решить вопрос с садом и няней до выхода на работу.","Передать отпуск по уходу папе можно в любой момент — по заявлениям обоих."],
+  money:["Пособие по уходу можно получать и при работе (полной или неполной).","Единое пособие назначают на 12 месяцев — потом подать заново.","После 1,5 лет пособия по уходу нет, но отпуск без пособия можно продлить до 3 лет."]}
+];
+function stages(d){
+  const w=d.weeks;
+  $("tl").innerHTML=P.map((p,i)=>{
+    const cur=w>=p.f&&w<p.t, a=add(d.L,p.f*7), b=p.t>60?addM(d.edd,18):add(d.L,p.t*7-1);
+    const blk=(h,c,arr)=>'<div><h4 class="'+c+'">'+h+'</h4><ul>'+arr.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>';
+    return '<div class="st'+(cur?" cur":"")+'"><details'+(cur?" open":"")+'><summary><div><div class="wk">'+p.h+'<span class="now">вы здесь</span></div><div class="dt">≈ '+fs(a)+' – '+fs(b)+' '+b.getFullYear()+'</div></div></summary><div class="pb">'+
+      blk("Малыш","",p.baby)+blk("Здоровье мамы","m",p.mom)+blk("Обследования","",p.med)+blk("Сделать и подготовить","m",p.todo)+blk("Деньги и документы","d",p.money)+'</div></details></div>';
+  }).join("");
+}
+
+/* ---------- all help cards ---------- */
+const HELP=[
+ ["Единое пособие беременной",'<span class="pill p-fed">федеральная</span><span class="pill p-low">доход</span>',"9 370 / 14 055 / 18 740 ₽ в мес.","Учёт до 12 недель; доход семьи на человека ниже ПМ (17 193 ₽ в РТ); имущество в пределах нормы; правило 8 МРОТ для взрослых членов семьи.","После 12 недель; в течение 30 дней с учёта — выплата с месяца постановки. Платят до месяца родов."],
+ ["Декретные (по беременности и родам)",'<span class="pill p-fed">федеральная</span>',"до 1 100 437,80 ₽ за 140 дней","Работающим (100% среднего заработка за 2025–2026), студенткам очной формы, уволенным при ликвидации, ИП с добровольными взносами.","С 30 недель по электронному больничному; не позднее 6 месяцев после конца отпуска."],
+ ["Единовременное пособие при рождении",'<span class="pill p-fed">федеральная</span>',"30 400 ₽","Одному из родителей, без учёта дохода. Сумма — для детей, рождённых с 1 февраля 2027.","Не позднее 6 месяцев после рождения."],
+ ["Пособие по уходу до 1,5 лет",'<span class="pill p-fed">федеральная</span>',"40% заработка, до 95 580,88 ₽ в мес.","Маме, папе или другому родственнику в отпуске по уходу; можно работать и получать. Минимум ≈11,6 тыс. ₽.","Заявление работодателю — со дня после окончания декрета."],
+ ["Материнский капитал",'<span class="pill p-fed">федеральная</span>',"778 500 ₽ на первого ребёнка","Прогноз после индексации 1 февраля 2027. Ипотека и жильё, образование, пенсия мамы, ежемесячная выплата.","Сертификат оформляется проактивно после регистрации рождения."],
+ ["Единое пособие на ребёнка",'<span class="pill p-fed">федеральная</span><span class="pill p-low">доход</span>',"8 338,50 / 12 507,75 / 16 677 ₽ в мес.","Доход на человека ниже 17 193 ₽; декретные считаются доходом. Назначают на 12 месяцев.","После рождения; часто назначают сами — проверьте уведомление."],
+ ["Беременной студентке",'<span class="pill p-reg">Татарстан</span>',"100 000 ₽","Очное обучение в РТ, постоянная регистрация в РТ, учёт по беременности.","После постановки на учёт."],
+ ["Жене военнослужащего по призыву",'<span class="pill p-fed">федеральная</span>',"48 118 ₽","Единовременно при сроке от 180 дней (сумма с 1 февраля 2027).","По месту жительства через СФР."]
+];
+$("helpCards").innerHTML=HELP.map(h=>'<div class="card"><div>'+h[1]+'</div><h3 style="margin-top:4px">'+h[0]+'</h3><div class="amt">'+h[2]+'</div><dl><dt>Кому и условия</dt><dd>'+h[3]+'</dd><dt>Когда подавать</dt><dd>'+h[4]+'</dd></dl></div>').join("");
+
+/* ---------- how-to accordion ---------- */
+const HOW=[
+ ["Единое пособие беременной",'<ol><li>Встать на учёт до 12 недель; справку о ранней постановке консультация обычно передаёт в СФР сама.</li><li>После 12 недель — Госуслуги → «Единое пособие на детей и беременных» (или МФЦ, клиентская служба СФР).</li><li>Указать состав семьи: вы, супруг (если брак зарегистрирован), несовершеннолетние дети. Партнёр без брака не указывается.</li><li>Решение — около 10 рабочих дней; следить за статусом и отвечать на запросы документов.</li><li>Пособие платится до месяца родов; затем нужно новое — на ребёнка.</li></ol>'],
+ ["Декретные (пособие по беременности и родам)",'<ol><li>В 30 недель врач открывает электронный больничный (при двойне — в 28).</li><li>Заявление работодателю на отпуск по беременности и родам — без него отпуск не начнётся.</li><li>Работодатель передаёт сведения в СФР за 3 рабочих дня; СФР платит в течение 10 рабочих дней на карту «Мир».</li><li>Если в 2025–2026 был декрет или отпуск по уходу — подайте заявление о замене лет, если так выгоднее.</li><li>Несколько работодателей — пособие от каждого. Срок обращения — 6 месяцев после окончания отпуска.</li></ol>'],
+ ["Единовременное пособие при рождении",'<ol><li>Зарегистрировать рождение (ЗАГС или Госуслуги).</li><li>Работающий родитель — заявление работодателю; неработающий — Госуслуги или СФР.</li><li>Получает только один родитель. Срок — 6 месяцев со дня рождения.</li></ol>'],
+ ["Пособие по уходу до 1,5 лет — маме",'<ol><li>Заявление работодателю на отпуск по уходу и на пособие — со дня после окончания декрета.</li><li>Можно выбрать: продолжать получать декретные или перейти на пособие по уходу раньше, если оно выгоднее.</li><li>Можно выйти на работу на полный или неполный день и сохранить пособие.</li></ol>'],
+ ["Пособие по уходу — папе",'<ol><li>Отец записан в свидетельстве о рождении (брак не обязателен — достаточно установить отцовство в ЗАГСе).</li><li>Мама использует свои 140 дней декрета, но не оформляет пособие по уходу (или прекращает его).</li><li>Папа подаёт работодателю два заявления: на отпуск по уходу и на пособие. Справка с работы мамы больше не нужна — СФР проверяет сам.</li><li>Работодатель передаёт сведения в СФР за 3 рабочих дня, СФР назначает за 10 рабочих дней. Деньги — на карту «Мир» папы.</li><li>Передать отпуск обратно маме можно в любой момент: папа прерывает свой отпуск, мама оформляет свой — без разрыва в датах.</li></ol><div class="note warn small">Отпуск по уходу оформляется только по месту работы. Без трудового договора у отца этот вариант недоступен.</div>'],
+ ["Материнский капитал",'<ol><li>После регистрации рождения СФР оформляет электронный сертификат сам — проверьте уведомление в Госуслугах.</li><li>Распоряжение — заявлением в Госуслугах или через банк при ипотеке.</li></ol>'],
+ ["Единое пособие на ребёнка",'<ol><li>После рождения проверьте, не назначено ли проактивно. Если нет — Госуслуги.</li><li>Новорождённый включается в состав семьи; доходы считаются за 12 месяцев до месяца подачи (с отступом в 1 месяц), декретные входят в доход.</li><li>Назначают на 12 месяцев, потом — подать заново.</li></ol>'],
+ ["Регистрация рождения и документы малыша",'<ol><li>Свидетельство о рождении — ЗАГС или Госуслуги, в течение месяца.</li><li>Если пара не в браке — совместное заявление об установлении отцовства, тогда отец вписывается в свидетельство.</li><li>СНИЛС оформится автоматически; полис ОМС — через Госуслуги или страховую.</li><li>Регистрация по месту жительства — через Госуслуги или МФЦ.</li></ol>']
+];
+$("howtoList").innerHTML=HOW.map(h=>'<details class="acc"><summary>'+h[0]+'</summary><div class="body">'+h[1]+'</div></details>').join("");
+
+/* ---------- pitfalls ---------- */
+const PIT=[
+ ["Сроки",[
+  ["Учёт на 12-й неделе или позже — нет единого пособия беременной","Важна дата постановки на учёт, а не дата заявления. Даже при очень низком доходе после 12 недель пособие беременной не назначат."],
+  ["Заявление позже 30 дней после учёта — потерянные месяцы","В течение 30 дней — платят с месяца постановки на учёт. Позже — только с месяца подачи; прошедшие месяцы не вернут."],
+  ["6 месяцев — предельный срок","Пособие при рождении — 6 месяцев со дня рождения; декретные — 6 месяцев после окончания отпуска. Потом право теряется."],
+  ["Разрыв в отпуске по уходу","За дни, когда отпуск по уходу ни на кого не оформлен, пособие задним числом не платят. При передаче между мамой и папой даты должны идти встык."]]],
+ ["Доходы и единое пособие",[
+  ["Правило 8 МРОТ","Каждый взрослый трудоспособный член семьи должен иметь за расчётный период доход не ниже 8 МРОТ (в 2027 году ≈231 тыс. ₽) или уважительную причину: учёт в центре занятости до 6 месяцев, очная учёба, уход за ребёнком до 3 лет и др. Для самой беременной со сроком от 12 недель это уважительная причина. Проценты по вкладам, аренда и алименты в 8 МРОТ не засчитываются."],
+  ["Имущество может «перекрыть» низкий доход","Две и более квартиры большой площади, несколько машин, крупные вклады могут привести к отказу. Перечень есть в описании услуги на Госуслугах."],
+  ["Декретные — это доход","Пособие по беременности и родам и пособие по уходу входят в доход семьи. Крупные декретные могут лишить единого пособия на ребёнка."],
+  ["Вменённые алименты","С 1 марта 2026 года, если на ребёнка от прошлых отношений положены алименты, а их нет, СФР может вменить доход по средней зарплате региона. Не путайте статусы: «не состою в браке» и «разведена» — разные."]]],
+ ["Декретные",[
+  ["«Серая» зарплата не считается","База — только официальный заработок 2025–2026 годов, с которого платились взносы. Проверьте сведения в Госуслугах заранее."],
+  ["Стаж меньше 6 месяцев — минимум","Декретные и пособие по уходу будут не выше суммы от МРОТ. Это касается и папы, если он недавно устроился."],
+  ["Без заявления декрет не начнётся","Больничный сам по себе отпуска не означает. Работа после 30 недель — это зарплата вместо пособия, а дни до родов теряются: отпуск всё равно закончится через 70 дней после родов."],
+  ["Неработающие и самозанятые декретных не получают","Нужен трудовой договор, очная учёба, увольнение при ликвидации или добровольные взносы ИП за предыдущий год. Добровольное страхование самозанятых с 2026 года касается больничных, а не декретных."]]],
+ ["Мама или папа в отпуске по уходу",[
+  ["Отпуск по беременности и родам передать нельзя","140 дней и декретные — только мамины. Отцу можно передать только отпуск по уходу за ребёнком."],
+  ["У папы нет истории заработка — пособие минимальное","Пособие считают по двум календарным годам до года начала отпуска. Отпуск в 2027 году — база 2025–2026; если отец тогда не работал официально, он получит минимум (≈11,6 тыс. ₽). Отпуск с 2028 года считается по 2026–2027."],
+  ["Деньги приходят на счёт отца","Если отношения испортятся (особенно без брака), мама останется без пособия, пока отец не прервёт отпуск по своему заявлению. Договоритесь заранее, как будут распределяться деньги."],
+  ["Мама дома без пособия — без собственного дохода","Если папа оформил отпуск и работает, а мама сидит с ребёнком без своего оформленного отпуска с пособием, у неё нет ни зарплаты, ни пособия, и не начисляются пенсионные баллы за уход. Схема допустима, но СФР и работодатели трактуют её по-разному — уточните по телефону 8 800 100-00-01."],
+  ["Пенсионные баллы — тому, кто в отпуске","Периоды ухода до 1,5 лет засчитываются в стаж тому, кто в отпуске. Если мама работает, её баллы начисляются с зарплаты, а будущие декретные считаются от её заработка 2027–2028 годов."],
+  ["Работодатель папы","Отцу на время отпуска сохраняют место; уволить работника в отпуске по инициативе работодателя нельзя (кроме ликвидации). Но испытательный срок и отношения на новой работе стоит учитывать."]]],
+ ["Брак и отцовство",[
+  ["Брак меняет состав семьи","Без брака отец не входит в семью для единого пособия: его доход не учитывается, отсутствие работы не мешает. После свадьбы его доход суммируется и к нему применяется правило 8 МРОТ — без официального дохода будет отказ."],
+  ["Отцовство без брака","Совместное заявление в ЗАГС — и отец записывается в свидетельство. Это нужно для его отпуска по уходу, но на единое пособие мамы не влияет."]]],
+ ["Безопасность",[
+  ["Регистрация важна для мер Татарстана","Республиканские выплаты требуют постоянной регистрации в РТ; федеральные сохраняются при любой прописке."],
+  ["Мошенники","Оформление бесплатно — через Госуслуги, МФЦ, СФР. Не сообщайте коды из СМС и пароль от Госуслуг; СФР не просит «подтвердить данные карты»."],
+  ["Суммы 2027 года ещё изменятся","Индексация 1 февраля 2027 (прогноз 6,8%). Окончательные суммы — на Госуслугах и сайте СФР."]]]
+];
+$("pitList").innerHTML=PIT.map(g=>'<div class="pitgrp">'+g[0]+'</div>'+g[1].map(p=>'<details class="acc"><summary><span class="mark">!</span><span>'+p[0]+'</span></summary><div class="body">'+p[1]+'</div></details>').join("")).join("");
+
+/* ---------- wizard ---------- */
+const WIDS=["wJob","wSal","wM25","wM26","wStz","wTwins","wMar","wKids","wOther","wProp","wRegW","wApply","wReg","wDRec","wDJob","wDStart","wDSal","wD25","wD26","wDPrior","wPlan","wMomM","wMomAfter","wDadDur","wNanny"];
+(()=>{let o="";for(let y=2027;y<=2028;y++)for(let m=0;m<12;m++){if(y===2028&&m>5)break;o+='<option value="'+y+'-'+m+'"'+(y===2027&&m===2?" selected":"")+'>'+MSN[m]+" "+y+'</option>'}$("wDStart").innerHTML=o})();
+try{const s=JSON.parse(store.get("g2_w")||"null");if(s)WIDS.forEach(id=>{if(s[id]!=null&&$(id))$(id).value=s[id]})}catch(e){}
+let step=0;
+function showStep(i){step=Math.max(0,Math.min(3,i));document.querySelectorAll(".wstep").forEach(s=>s.classList.toggle("on",+s.dataset.s===step));document.querySelectorAll("#stepBtns button").forEach(b=>{const k=+b.dataset.s;b.classList.toggle("on",k===step);b.classList.toggle("done",k<step)});$("wPrev").style.visibility=step?"visible":"hidden";$("wNext").textContent=step===3?"Показать расчёт":"Далее"}
+document.querySelectorAll("#stepBtns button").forEach(b=>b.addEventListener("click",()=>showStep(+b.dataset.s)));
+$("wPrev").addEventListener("click",()=>showStep(step-1));
+$("wNext").addEventListener("click",()=>{if(step<3){showStep(step+1);$("wform").scrollIntoView({block:"start"})}else $("wres").scrollIntoView({block:"start"})});
+const v=id=>$(id).value, n=id=>Math.max(0,parseFloat($(id).value)||0);
+
+function calc(){
+  const d=D(), twins=v("wTwins")==="yes", babies=twins?2:1;
+  const job=v("wJob"), emp=job==="emp"||job==="emp_student", student=job==="student"||job==="emp_student";
+  const sal=emp?n("wSal"):0, m25=Math.min(12,n("wM25")), m26=Math.min(12,n("wM26")), stzOk=v("wStz")==="ge6";
+  const mar=v("wMar"), kids=Math.floor(n("wKids")), other=n("wOther"), prop=v("wProp")==="yes", reg=v("wReg")==="yes";
+  const regW=n("wRegW")||8, in30=v("wApply")==="in30";
+  const dRec=v("wDRec")==="yes", dJob=v("wDJob"), dSal=n("wDSal"), d25=n("wD25"), d26=n("wD26"), dPrior=n("wDPrior");
+  const sp=v("wDStart").split("-"), dStart=new Date(+sp[0],+sp[1],1);
+  const plan=v("wPlan"), momAfter=v("wMomAfter"), dadDur=v("wDadDur"), nanny=n("wNanny");
+  const out={rows:[],flow:[],tips:[],total:0};
+  const matDays=twins?194:140, edd=d.edd, matEnd=add(edd,twins?110:70), half=addM(edd,18), C=mb(matEnd,half);
+  const herNet=sal*0.87, dadNet=dSal*0.87;
+
+  /* mother maternity */
+  let sdz=0, mat=0, herCare=CARE_NONWORK, matNote="";
+  if(emp){sdz=(Math.min(sal*m25,BASE[2025])+Math.min(sal*m26,BASE[2026]))/730;const mn=MROT*24/730;sdz=stzOk?Math.min(Math.max(sdz,mn),MAXSDZ27):Math.min(sdz,mn);mat=sdz*matDays;herCare=stzOk?Math.min(Math.max(sdz*30.4*0.4,CARE_MIN),MAXCARE27):Math.min(sdz*30.4*0.4,CARE_MIN);matNote="100% среднего заработка за 2025–2026, "+matDays+" дн."}
+  else if(job==="ip_ins"){sdz=MROT*24/730;mat=sdz*matDays;herCare=CARE_MIN;matNote="ИП с добровольными взносами — из МРОТ, "+matDays+" дн."}
+  else if(job==="student"){mat=PM_WORK*matDays/30;matNote="Студентке очной формы: 100% ПМ трудоспособного в РТ"}
+
+  /* father */
+  const dadEmpAt=t=>dRec&&(dJob==="emp"||(dJob==="plan"&&t>=dStart));
+  const dadEarn=y=>{if(y===2025)return d25;if(y===2026)return d26;if(dJob==="emp")return dSal*12;if(dJob==="plan"){if(dStart.getFullYear()>y)return 0;if(dStart.getFullYear()===y)return dSal*(12-dStart.getMonth());return dSal*12}return 0};
+  const dadStz=t=>dPrior+(dJob==="emp"?Math.max(0,mb(TODAY,t))+6:dJob==="plan"?Math.max(0,mb(dStart,t)):0);
+  const dadCareAt=t=>{const y=t.getFullYear(),y1=y-2,y2=y-1,dv=yd(y1)+yd(y2),cap=(BASE[y1]+BASE[y2])/dv*30.4*0.4;const s=(Math.min(dadEarn(y1),BASE[y1])+Math.min(dadEarn(y2),BASE[y2]))/dv;const low=dadStz(t)<6;const a=low?CARE_MIN:Math.min(Math.max(s*30.4*0.4,CARE_MIN),cap);return{a,yrs:y1+"–"+y2,low,min:a<=CARE_MIN+1}};
+
+  /* variant: m = months of care for mom */
+  function variant(m){
+    m=Math.min(C,Math.max(0,m));const f=C-m, ds=add(matEnd,m*30.4);
+    const ok=f<0.05||dadEmpAt(ds);
+    const dc=f>0.05?dadCareAt(ds):{a:0,yrs:"",low:false};
+    const momCare=herCare*m, dadCare=dc.a*f;
+    const momSal=emp&&f>0.05?(momAfter==="full"?herNet*f:momAfter==="part"?herNet*0.5*f:0):0;
+    let dadMonths=0;if(dRec&&(dJob==="emp"||dJob==="plan")){const st=dJob==="emp"?edd:new Date(Math.max(edd,dStart));dadMonths=Math.max(0,mb(st,half))}
+    if(!dRec&&(dJob==="emp"||dJob==="plan")){const st=dJob==="emp"?edd:new Date(Math.max(edd,dStart));dadMonths=Math.max(0,mb(st,half))}
+    let dadSal=dadNet*dadMonths; if(f>0.05) dadSal-=dadNet*f*(dadDur==="none"?1:dadDur==="part"?0.5:0);
+    const bothWork=f>0.05&&dadDur!=="none"&&momAfter!=="home"&&emp;
+    const nan=bothWork?nanny*f:0;
+    return{m,f,ds,ok,dc,momCare,dadCare,momSal,dadSal:Math.max(0,dadSal),nan,sum:mat+momCare+dadCare+momSal+Math.max(0,dadSal)-nan,home:f<0.05?"мама":(dadDur==="none"?"папа":momAfter==="home"?"мама (без пособия)":"няня / родственники")};
+  }
+  let mPlan=plan==="mom"?C:plan==="dad"?0:Math.min(C,n("wMomM"));
+  let V=variant(mPlan); const planBlocked=!V.ok;
+  if(planBlocked){V=variant(C)}
+  const VA=variant(C), VB=variant(0);
+  let best=VA;for(let m=0;m<=Math.ceil(C);m++){const x=variant(m);if(x.ok&&x.sum>best.sum+1)best=x}
+
+  /* 1 maternity row */
+  if(mat>0){out.rows.push(["y","✓","Декретные",matNote,rub(mat)]);out.total+=mat;out.flow.push([fs(add(d.mat,14))+" "+d.mat.getFullYear(),"Декретные — "+rub(mat)+" разово"])}
+  else out.rows.push(["n","✕","Декретные",job==="ip"?"ИП без добровольных взносов за 2026 год права не имеет":job==="self"?"Самозанятым не положены":"Только при увольнении из-за ликвидации организации","0 ₽"]);
+
+  /* 2 unified pregnant */
+  const marNow=mar==="married";
+  const nP=1+kids+(marNow?1:0);
+  const incP=herNet*Math.min(12,m26+(m25>=12?1:0))+other+(marNow?d26*0.87:0);
+  const perP=incP/12/nP;
+  const tier=(per,nn,base)=>{if(per>=PM_CAP)return 0;let p=50;if(per+base*.5/nn<PM_CAP)p=75;if(p===75&&per+base*.75/nn<PM_CAP)p=100;return p};
+  const regDate=add(d.L,regW*7), early=regW<12;
+  if(!early){out.rows.push(["n","✕","Единое пособие беременной","Учёт после 12 недель — права нет","0 ₽"])}
+  else{
+    const p=tier(perP,nP,PM_WORK), amt=PM_WORK*p/100;
+    const husFail=marNow&&d26<8*MROT;
+    const start=in30?regDate:d.w12;const months=(edd.getFullYear()-start.getFullYear())*12+edd.getMonth()-start.getMonth()+1;
+    if(!p)out.rows.push(["n","✕","Единое пособие беременной","Доход на человека ≈ "+rub(perP)+" в мес. — выше порога "+rub(PM_CAP),"0 ₽"]);
+    else if(husFail)out.rows.push(["m","!","Единое пособие беременной","По доходу проходит ("+p+"%), но доход мужа ниже 8 МРОТ — без уважительной причины отказ","под вопросом"]);
+    else{const tot=amt*months;out.rows.push([prop?"m":"y",prop?"!":"✓","Единое пособие беременной",p+"% ПМ: "+rub(amt)+" × "+months+" мес. ("+fm(start)+" – "+fm(edd)+")"+(prop?". Проверьте имущество":""),rub(tot)]);if(!prop){out.total+=tot;out.flow.push([fm(add(d.w12,20))+" →","Единое пособие беременной "+rub(amt)+"/мес., первая выплата — за все месяцы с "+fm(start)])}}
+  }
+
+  /* 3 lump */
+  out.rows.push(["y","✓","Пособие при рождении","Подать до "+fmt(addM(edd,6)),rub(LUMP*babies)]);out.total+=LUMP*babies;out.flow.push([fm(addM(edd,1)),"Пособие при рождении — "+rub(LUMP*babies)]);
+
+  /* 4 care */
+  if(V.m>0.05){out.rows.push(["y","✓","Пособие по уходу — маме",rub(herCare)+" в мес. × "+V.m.toFixed(1).replace(".",",")+" мес.",rub(V.momCare)]);out.total+=V.momCare;out.flow.push([fm(matEnd)+" →","Пособие по уходу маме "+rub(herCare)+"/мес. до "+fm(V.f>0.05?V.ds:half)])}
+  if(V.f>0.05){out.rows.push([V.dc.min?"m":"y",V.dc.min?"!":"✓","Пособие по уходу — папе",rub(V.dc.a)+" в мес. × "+V.f.toFixed(1).replace(".",",")+" мес.; база "+V.dc.yrs+(V.dc.low?", стаж < 6 мес.":V.dc.min?", минимум":""),rub(V.dadCare)]);out.total+=V.dadCare;out.flow.push([fm(V.ds)+" →","Пособие по уходу папе "+rub(V.dc.a)+"/мес. до "+fm(half)])}
+
+  /* 5 unified child */
+  const marBirth=mar==="married"||mar==="plan_before";
+  const nC=1+kids+babies+(marBirth?1:0);
+  const workM=Math.max(0,Math.min(12,mb(addM(edd,-11),d.mat)));
+  let dadInc=0;if(marBirth&&(dJob==="emp"||dJob==="plan")){const st=dJob==="emp"?addM(edd,-11):new Date(Math.max(addM(edd,-11),dStart));dadInc=Math.max(0,mb(st,addM(edd,1)))*dadNet}
+  const incC=herNet*workM+mat+other+dadInc, perC=incC/12/nC;
+  const pc=tier(perC,nC,PM_CHILD*babies);
+  const dad8=marBirth&&dadInc/0.87<8*MROT;
+  if(!pc)out.rows.push(["n","✕","Единое пособие на ребёнка","Оценка дохода на человека после родов ≈ "+rub(perC)+" — выше "+rub(PM_CAP)+" (декретные входят в доход)","0 ₽"]);
+  else if(dad8)out.rows.push(["m","!","Единое пособие на ребёнка","По доходу проходит ("+pc+"%), но у мужа доход ниже 8 МРОТ — без уважительной причины отказ","под вопросом"]);
+  else{const a=PM_CHILD*pc/100*babies*12;out.rows.push(["m","~","Единое пособие на ребёнка (оценка)",pc+"%: "+rub(PM_CHILD*pc/100)+" в мес. на ребёнка, 12 мес. Проверить после родов",rub(a)]);out.total+=a;out.flow.push([fm(addM(edd,1))+" →","Единое пособие на ребёнка ≈ "+rub(PM_CHILD*pc/100*babies)+"/мес., 12 мес."])}
+
+  /* 6 regional */
+  if(student){if(reg){out.rows.push(["y","✓","100 000 ₽ беременной студентке (РТ)","Очное обучение и регистрация в РТ","100 000 ₽"]);out.total+=100000;out.flow.push([fm(regDate)+" →","Выплата РТ студентке — 100 000 ₽"])}else out.rows.push(["n","✕","Выплата РТ студентке","Нужна регистрация в Татарстане","0 ₽"])}
+  out.flow.push([fm(addM(edd,1)),"Сертификат на маткапитал в Госуслугах"]);
+
+  /* tips */
+  const T=out.tips;
+  if(mar==="single"||mar==="plan_after")T.push("Без брака семья для единого пособия — это вы и ваши дети. Доход партнёра не учитывается, а отсутствие у него официальной работы вам <b>не мешает</b>.");
+  if(mar==="plan_before")T.push("Брак до родов: муж войдёт в семью для единого пособия на ребёнка, его доход сложат с вашим, и к нему применят правило 8 МРОТ (≈231 тыс. ₽ за 12 месяцев). Если у него ещё нет официального дохода, выгоднее зарегистрировать брак позже или заранее убедиться, что у него есть уважительная причина.");
+  if(mar==="divorced")T.push("Статус «разведена»: если на детей от прошлого брака не платятся алименты, СФР может вменить их в доход. Укажите корректный статус и подготовьте документы об алиментах.");
+  if(emp&&perP>=PM_CAP&&early)T.push("При вашей зарплате единое пособие беременной, скорее всего, не положено. Всё равно встаньте на учёт до 12 недель — это бесплатно сохраняет право, если доход изменится.");
+  if(emp)T.push("База декретных — 2025 и 2026 годы. Проверьте в Госуслугах, что вся зарплата официальная; можно взять ежегодный отпуск перед декретом.");
+  if(!stzOk&&emp)T.push("Стаж меньше 6 месяцев: декретные и пособие по уходу ограничены минимумом. Стаж у прошлых работодателей тоже считается — проверьте его.");
+  if(!dRec)T.push("Если отец не будет записан в свидетельстве о рождении, отпуск по уходу он оформить не сможет. Установить отцовство можно совместным заявлением в ЗАГС.");
+  if(dRec&&(dJob==="none"||dJob==="self"))T.push("У отца нет трудового договора — отпуск по уходу ему не оформить. Пособие по уходу остаётся за мамой.");
+  if(dRec&&dJob==="plan"){const c27=dadCareAt(new Date(2027,10,1));T.push("Отец устраивается с "+MON[dStart.getMonth()]+" "+dStart.getFullYear()+". Если его отпуск начнётся в 2027 году, пособие считают по 2025–2026 — получится "+(c27.min?"<b>минимум ≈ "+rub(CARE_MIN)+"</b>":rub(c27.a))+". С 2028 года база — 2026–2027, и его зарплата 2027 года уже учтётся.")}
+  if(planBlocked)T.push("<b>Выбранный план сейчас невозможен:</b> на дату начала отпуска папы у него нет трудового договора. Расчёт показан для варианта «мама всё время».");
+  if(best.f>0.05&&best.sum>VA.sum+5000)T.push("Самый выгодный по деньгам вариант при ваших условиях: мама — "+best.m.toFixed(0)+" мес., затем папа — "+best.f.toFixed(1).replace(".",",")+" мес. (с "+fm(best.ds)+"). Это на "+rub(best.sum-VA.sum)+" больше, чем если всё время в отпуске мама.");
+  else if(dRec&&(dJob==="emp"||dJob==="plan"))T.push("По деньгам выгоднее, чтобы отпуск по уходу оставался у мамы: при передаче папе семья теряет больше зарплаты, чем выигрывает в пособии.");
+  if(V.f>0.05&&dadDur==="full"&&momAfter==="home")T.push("Схема «папа в отпуске и работает, мама дома без пособия» оставляет маму без собственного дохода и пенсионных баллов. Договоритесь о деньгах заранее и уточните оформление в СФР.");
+  if(V.f>0.05&&V.home==="няня / родственники")T.push("В вашем плане оба родителя работают во время отпуска папы — нужен человек, который будет с малышом. Учтите расходы на няню на шаге 4.");
+  T.push("Суммы 2027 года ориентировочные: индексация 1 февраля 2027 (прогноз 6,8%).");
+
+  out.V=V;out.VA=VA;out.VB=VB;out.best=best;out.herCare=herCare;out.C=C;out.mat=mat;out.kids=kids;out.matEnd=matEnd;out.half=half;out.planBlocked=planBlocked;out.dRec=dRec;out.dJob=dJob;
+  return out;
+}
+
+function renderW(){
+  try{const s={};WIDS.forEach(id=>s[id]=$(id).value);store.set("g2_w",JSON.stringify(s))}catch(e){}
+  const dRec=v("wDRec")==="yes", dJob=v("wDJob"), plan=v("wPlan"), job=v("wJob");
+  $("salBlock").hidden=!(job==="emp"||job==="emp_student");
+  $("dadBlock").hidden=!dRec; $("dStartBox").hidden=dJob!=="plan"; $("dSalBox").hidden=!(dJob==="plan"||dJob==="emp");
+  $("splitBox").hidden=plan!=="split"; $("handBox").hidden=plan==="mom"; $("wMomMv").textContent=v("wMomM")+" мес.";
+  const r=calc();
+  $("rTotal").textContent="≈ "+rub(r.total);
+  $("rMk").textContent=r.kids===0?"778 500 ₽ (на первого ребёнка)":"1 028 700 ₽ на второго, или доплата 250 300 ₽, если на первого уже получали";
+  $("rList").innerHTML=r.rows.map(x=>'<div class="row"><div class="ico '+x[0]+'">'+x[1]+'</div><div><div class="t">'+x[2]+'</div><div class="s">'+x[3]+'</div></div><div class="a">'+x[4]+'</div></div>').join("");
+  $("rFlow").innerHTML=r.flow.map(x=>'<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join("");
+  // care comparison
+  const dc=r.VB.dc&&r.VB.dc.a?r.VB.dc:null;
+  $("careCmp").innerHTML='<div class="row"><div class="ico y">М</div><div><div class="t">Пособие по уходу маме</div><div class="s">База — её заработок 2025–2026</div></div><div class="a">'+rub(r.herCare)+'/мес.</div></div>'+
+    '<div class="row"><div class="ico '+(dc&&!dc.min?"y":"m")+'">П</div><div><div class="t">Пособие по уходу папе (если сразу после декрета)</div><div class="s">'+(r.VB.ok&&dc?"База — "+dc.yrs+(dc.low?"; стаж меньше 6 мес.":dc.min?"; минимум":""):"Недоступно: на эту дату у отца нет трудового договора")+'</div></div><div class="a">'+(r.VB.ok&&dc?rub(dc.a)+"/мес.":"—")+'</div></div>';
+  const card=(t,x,tag)=>{const total=r.C;const mp=x.m/total*100;return '<div class="var'+(tag?" best":"")+'">'+(tag?'<span class="badge">'+tag+'</span>':"")+'<h4>'+t+'</h4><div class="who">'+(x.ok?"Мама "+x.m.toFixed(1).replace(".",",")+" мес. · папа "+x.f.toFixed(1).replace(".",",")+" мес. · с ребёнком: "+x.home:"Недоступно: у отца нет трудового договора на эту дату")+'</div>'+
+    '<div class="carebar"><span style="width:'+mp+'%;background:var(--rose)"></span><span style="width:'+(100-mp)+'%;background:var(--teal)"></span></div>'+
+    (x.ok?'<div class="ln"><span>Декретные мамы</span><span>'+rub(r.mat)+'</span></div><div class="ln"><span>Пособие по уходу</span><span>'+rub(x.momCare+x.dadCare)+'</span></div><div class="ln"><span>Зарплата мамы</span><span>'+rub(x.momSal)+'</span></div><div class="ln"><span>Зарплата папы</span><span>'+rub(x.dadSal)+'</span></div>'+(x.nan?'<div class="ln"><span>Няня</span><span>−'+rub(x.nan)+'</span></div>':"")+'<div class="ln tot"><span>Итого семье</span><span>'+rub(x.sum)+'</span></div>':"")+'</div>'};
+  const isBest=x=>x.ok&&Math.abs(x.sum-r.best.sum)<1;
+  $("rVars").innerHTML=card("Мама всё время",r.VA,isBest(r.VA)?"выгоднее всего":"")+card("Папа сразу после декрета",r.VB,isBest(r.VB)?"выгоднее всего":"")+(plan==="split"?card("Ваш план",r.V,""):"")+
+    (isBest(r.VA)||isBest(r.VB)?"":card("Оптимум по деньгам",r.best,"выгоднее всего"));
+  $("tips").innerHTML=r.tips.map(t=>'<li>'+t+'</li>').join("");
+}
+WIDS.forEach(id=>{$(id).addEventListener("input",renderW);$(id).addEventListener("change",renderW)});
+
+/* ---------- checklist ---------- */
+const CL=[
+ ["До 12 недель",["Встать на учёт в женской консультации|Справка о ранней постановке","Проверить родовой сертификат в Госуслугах","Оформить карту «Мир»|Все выплаты — только на «Мир»","Пройти анализы и врачей при постановке на учёт","Сделать «Мой расчёт» и проверить правило 8 МРОТ"]],
+ ["12–30 недель",["Первый скрининг в 11–13 недель","Подать на единое пособие (в течение 30 дней после учёта)","Студентке: подать на 100 000 ₽ от РТ","Второе скрининговое УЗИ в 19–21 неделю","Проверить сведения о зарплате 2025–2026 в Госуслугах","Глюкозотолерантный тест в 24–28 недель","Выбрать роддом, записаться на курсы для родителей","Решить: кто будет в отпуске по уходу — мама или папа"]],
+ ["30–40 недель",["Электронный больничный в 30 недель + заявление на декрет","Решить про ежегодный отпуск до/после декрета","УЗИ с допплером в 30–34 недели, КТГ","Сумка в роддом и документы к 36 неделям","Автокресло, кроватка, базовые вещи","Проверить поступление декретных"]],
+ ["После родов",["Зарегистрировать рождение (до 1 месяца), установить отцовство при необходимости","Полис ОМС и прикрепление к поликлинике","Пособие при рождении (до 6 месяцев)","Отпуск по уходу — заявление маме или папе со дня после декрета","Проверить сертификат на маткапитал","Подать или проверить единое пособие на ребёнка","Вычет на ребёнка — заявление работодателю","Спросить у работодателя материальную помощь при рождении|До 1 млн ₽ не облагается НДФЛ","Записаться в очередь в детский сад"]]
+];
+let cst={};try{cst=JSON.parse(store.get("g2_cl")||"{}")}catch(e){}
+function drawCl(){let k=0,done=0,h="";CL.forEach(g=>{h+='<div class="cgh">'+g[0]+'</div>';g[1].forEach(it=>{const id="c"+k++;const p=it.split("|"),on=!!cst[id];if(on)done++;h+='<label class="chk'+(on?" done":"")+'"><input type="checkbox" data-id="'+id+'"'+(on?" checked":"")+'><span>'+p[0]+(p[1]?'<small>'+p[1]+'</small>':"")+'</span></label>'})});
+  $("cl").innerHTML=h;$("clCount").textContent=done;$("clAll").textContent=k;$("clBar").style.width=(done/k*100)+"%";
+  document.querySelectorAll("#cl input").forEach(x=>x.addEventListener("change",()=>{cst[x.dataset.id]=x.checked;store.set("g2_cl",JSON.stringify(cst));drawCl()}))}
+$("clReset").addEventListener("click",()=>{cst={};store.set("g2_cl","{}");drawCl()});
+
+/* ---------- nav highlight ---------- */
+const navs=[...document.querySelectorAll("nav.top a, nav.bot a")];
+const secs=["calendar","plan","money","tatarstan","pitfalls","checklist","contacts"].map(id=>$(id));
+let tick=false;
+window.addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=window.scrollY+140;let cur="calendar";secs.forEach(s=>{if(s.offsetTop<=y)cur=s.id});navs.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))})},{passive:true});
+
+function all(){cal();renderW()}
+$("lmp").addEventListener("input",all);$("wk").addEventListener("input",all);
+showStep(0);all();drawCl();
+}
+</script>
+</body>
+</html>

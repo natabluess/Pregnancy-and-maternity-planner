@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-page="home">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="tg-app.js"></script>
+<title>Гид для будущих родителей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый и простой; IDEA: обложка семейной папки с двумя закладками;
+   PICTURE: две большие карточки-закладки; COLOUR: зелёный — планирование, роза — беременность; TYPE: Lora + Manrope;
+   LAYOUT: одна колонка на телефоне, две карточки рядом на широком экране */
+:root{color-scheme:light dark;--onacc:light-dark(#fff,#141114);
+--bg:light-dark(#fcfbfa,#131113);--card:light-dark(#ffffff,#1d191d);--ink:light-dark(#262027,#efe9ee);--muted:light-dark(#6c6570,#b3a9b1);--line:light-dark(#ece6e7,#322b33);
+--g:light-dark(#2f6b55,#7fcaa9);--g-s:light-dark(#e6f2ec,#173027);--r:light-dark(#d9536f,#f07b94);--r-s:light-dark(#fde9ed,#3a1d26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(26px,6vw,56px) max(5vw,16px) calc(32px + env(safe-area-inset-bottom))}
+h1{font-family:Lora,Georgia,serif;font-size:clamp(30px,6vw,44px);line-height:1.08;margin:0;text-wrap:balance}
+.lead{color:var(--muted);font-size:17px;margin:12px 0 26px;max-width:58ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+a.c{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;min-height:44px;transition:transform .15s}
+a.c:active{transform:scale(.98)}
+a.c:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.band{height:10px;border-radius:6px;margin-bottom:18px}
+.c.plan .band{background:linear-gradient(90deg,var(--g),var(--g-s))}.c.preg .band{background:linear-gradient(90deg,var(--r),var(--r-s))}
+.k{font-size:13.5px;font-weight:800}.plan .k{color:var(--g)}.preg .k{color:var(--r)}
+.c h2{font-family:Lora,Georgia,serif;font-size:25px;line-height:1.15;margin:4px 0 8px}
+.c p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.c ul{margin:0 0 18px;padding-left:18px;font-size:15px}.c li{margin:3px 0}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:800;color:var(--onacc)}
+.plan .go{background:var(--g)}.preg .go{background:var(--r)}
+.note{margin-top:22px;font-size:13.5px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Гид для будущих родителей</h1>
+  <p class="lead">Два пошаговых помощника: как подготовиться к беременности и что делать, когда она наступила, — с календарями, анкетами, расчётами и чек-листами.</p>
+  <div class="cards">
+    <a class="c plan" href="planning.html">
+      <div class="band"></div>
+      <div class="k">До беременности</div>
+      <h2>Планирую беременность</h2>
+      <p>Подготовка для обоих партнёров: что сделать и к какому сроку.</p>
+      <ul><li>Календарь от даты начала попыток</li><li>Анкета готовности и личный план</li><li>Обследования и прививки для неё и для него</li><li>Фертильное окно и чек-листы</li></ul>
+      <span class="go">Открыть</span>
+    </a>
+    <a class="c preg" href="pregnancy.html">
+      <div class="band"></div>
+      <div class="k">Во время беременности</div>
+      <h2>Я беременна: план и выплаты</h2>
+      <p>По неделям: малыш, здоровье, обследования, документы и деньги.</p>
+      <ul><li>Личный календарь беременности</li><li>Расчёт декретных, пособий и «мама или папа»</li><li>Федеральные выплаты и меры Татарстана</li><li>Подводные камни и чек-лист</li></ul>
+      <span class="go">Открыть</span>
+    </a>
+  </div>
+  <div class="note">Ваши ответы хранятся только на вашем устройстве и в вашем Telegram — мы их не видим и никуда не отправляем. Информация носит справочный характер и не заменяет консультацию врача или юриста.</div>
+</main>
+</body>
+</html>
